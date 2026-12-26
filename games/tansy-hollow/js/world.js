@@ -33,7 +33,7 @@ export function ground(x,z){const h=height(x,z);if(onBridge(x,z))return Math.max
 export const wet=(x,z)=>height(x,z)<WATER+.1&&!onBridge(x,z)&&!onDock(x,z);
 export const waterKind=(x,z)=>x>500?(ROOM.sea&&ROOM.sea(x,z)?'s':null):height(x,z)<WATER-.1?(lakeD(x,z)<1?'l':'r'):null;
 export const inField=(x,z)=>x>=FIELD.x&&x<FIELD.x+FIELD.w&&z>=FIELD.z&&z<FIELD.z+FIELD.h;
-const pathD=(x,z)=>{let d=1e9;for(const[a,b]of EDGES){if(a==='bw'&&b==='be')continue;const A=N[a],B=N[b];if(Math.min(A[0],B[0])-6>x||Math.max(A[0],B[0])+6<x||Math.min(A[1],B[1])-6>z||Math.max(A[1],B[1])+6<z)continue;d=Math.min(d,segDist(x,z,A[0],A[1],B[0],B[1]))}return d};
+let PE=null;const pathD=(x,z)=>{PE||=EDGES.filter(e=>!(e[0]==='bw'&&e[1]==='be')).map(([a,b])=>{const A=N[a],B=N[b];return[Math.min(A[0],B[0])-6,Math.max(A[0],B[0])+6,Math.min(A[1],B[1])-6,Math.max(A[1],B[1])+6,A[0],A[1],B[0],B[1]]});let d=1e9;for(let i=0;i<PE.length;i++){const e=PE[i];if(e[0]>x||e[1]<x||e[2]>z||e[3]<z)continue;const q=segDist(x,z,e[4],e[5],e[6],e[7]);if(q<d)d=q}return d};
 
 // ---- colliders: circles {x,z,r} and boxes {x0,z0,x1,z1}
 export const solids=[];const circ=(x,z,r,o)=>{const s={x,z,r,...o};solids.push(s);return s},rect=(x0,z0,x1,z1,o)=>{const s={x0,z0,x1,z1,...o};solids.push(s);return s};

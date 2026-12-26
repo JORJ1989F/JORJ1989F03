@@ -1,7 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/util.js">
+<link rel="modulepreload" href="./js/gfx.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/rooms.js">
+<link rel="modulepreload" href="./js/mine.js">
+<link rel="modulepreload" href="./js/fest.js">
+<link rel="modulepreload" href="./js/story.js">
+<link rel="modulepreload" href="./js/ctx.js">
+<link rel="modulepreload" href="./js/life.js">
+<link rel="modulepreload" href="./js/wild.js">
+<link rel="modulepreload" href="./js/bay.js">
+<link rel="modulepreload" href="./js/qol.js">
+<link rel="modulepreload" href="./js/extra.js">
+<link rel="modulepreload" href="./js/folk2.js">
+<link rel="modulepreload" href="./js/talk.js">
+<link rel="modulepreload" href="./js/models.js">
+<link rel="modulepreload" href="./js/people.js">
+<link rel="modulepreload" href="./js/data.js">
+<link rel="modulepreload" href="./js/state.js">
+<link rel="modulepreload" href="./js/sound.js">
+<link rel="modulepreload" href="./js/input.js">
+<link rel="modulepreload" href="./js/ui.js">
+<link rel="modulepreload" href="./js/row.js">
+<link rel="modulepreload" href="./vendor/three.bundle.min.js">
+<link rel="modulepreload" href="./js/furniture.js">
+<link rel="modulepreload" href="./js/models2.js">
+<link rel="modulepreload" href="./js/body.js">
+<link rel="modulepreload" href="./js/beasts.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/sansita-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/asap-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/sansita-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 
 <!-- Tansy Hollow. Produced by Jack Orville Rose Jr -->
 <title>Tansy Hollow</title>

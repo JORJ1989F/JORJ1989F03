@@ -1,7 +1,7 @@
 /* Amberdeep. Produced by Jack Orville Rose Jr. Every screen is one surveyor's core sample: a glass column of earth with brass ends. */
 @font-face{font-family:Bungee;src:url(@fontsource/bungee/files/bungee-latin-400-normal.woff2) format('woff2');font-display:block}
-@font-face{font-family:Rubik;font-weight:400;src:url(@fontsource/rubik/files/rubik-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Rubik;font-weight:600;src:url(@fontsource/rubik/files/rubik-latin-600-normal.woff2) format('woff2')}
+@font-face{font-display:swap;font-family:Rubik;font-weight:400;src:url(@fontsource/rubik/files/rubik-latin-400-normal.woff2) format('woff2')}
+@font-face{font-display:swap;font-family:Rubik;font-weight:600;src:url(@fontsource/rubik/files/rubik-latin-600-normal.woff2) format('woff2')}
 :root{--walnut:#4A2F20;--dark:#24160e;--cream:#FFF4DC;--honey:#E5AC3F;--ember:#F0643C;--in:.16s;--col:7.2rem;font-size:max(16px,min(1.76vh,1.02vw))}
 .big{font-size:max(19px,min(2.1vh,1.25vw))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}

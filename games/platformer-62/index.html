@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-black-latin-400-normal.woff2" crossorigin>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Produced by Jack Orville Rose Jr --><meta name="author" content="Jack Orville Rose Jr">
 <title>! platformer</title><script src="../shared/leave.js"></script>
@@ -13,7 +17,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0c0c10
 select{appearance:none;-webkit-appearance:none;background:#f4f1e8;color:#14110e;border:0;border-radius:999px;font:700 16px/1 system-ui,sans-serif;padding:9px 34px 9px 14px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#14110e 50%),linear-gradient(135deg,#14110e 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
 select:focus-visible{outline:3px solid #ffd23a}
 
-@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2")}
+@font-face{font-display:swap;font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2")}
 #bar button{border:0;background:#ffd23a;color:#14110e;font:700 16px/1 system-ui,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}#sel{display:none}#bar{background:none;border:0;padding:0;backdrop-filter:none}
 #home{position:fixed;inset:0;z-index:9;background:#111;color:#fff;overflow:auto;font-family:"Archivo Black",system-ui,sans-serif;transition:opacity .25s}#home.off{opacity:0;pointer-events:none}
 #top{position:relative;min-height:min(74vh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,4vw,64px) 26px;overflow:hidden}#top:after{content:"";position:absolute;inset:-40px;background:url(looks.webp) var(--p,0 0)/800% 800%;filter:blur(16px) saturate(1.25);z-index:0}#top:before{z-index:1}#top:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111 0,rgba(17,17,17,.72) 34%,rgba(17,17,17,.1) 75%)}#top>*{position:relative;z-index:2}

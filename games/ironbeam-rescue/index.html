@@ -1,3 +1,40 @@
-<!doctype html><!-- Ironbeam Rescue - Produced by Jack Orville Rose Jr --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="description" content="Climb a rain-soaked 1930s skyscraper as a plush fox, dodge a runaway crane, and free your crew."><meta name="author" content="Produced by Jack Orville Rose Jr"><link rel="icon" href="./icon.png"><title>Ironbeam Rescue</title>  <script type="module" crossorigin src="./assets/index-C59jZga0.js"></script>
+<!doctype html><!-- Ironbeam Rescue - Produced by Jack Orville Rose Jr --><html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/bungee.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/rubik400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/rubik500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/rubik700.woff2" crossorigin>
+<link rel="prefetch" href="./data/plush.bin">
+<link rel="prefetch" href="./data/motion.json">
+<link rel="preload" as="image" href="./tex/redlead_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/redlead_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/steel_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/steel_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rust_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rust_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/concrete_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/concrete_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/brick_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/brick_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/planks_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/planks_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/cobble_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/cobble_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/stone_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/stone_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/canvas_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/canvas_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plate_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plate_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/corr_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/corr_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plaster_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plaster_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/belt_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/belt_n.webp" crossorigin fetchpriority="low">
+<style>.scr.load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="description" content="Climb a rain-soaked 1930s skyscraper as a plush fox, dodge a runaway crane, and free your crew."><meta name="author" content="Produced by Jack Orville Rose Jr"><link rel="icon" href="./icon.png"><title>Ironbeam Rescue</title>  <script type="module" crossorigin src="./assets/index-C59jZga0.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DFA3YmZ9.css">
 </head><body><canvas id="c"></canvas><div id="hud"></div><div id="touch"></div><div id="ui"></div><svg width="0" height="0" style="position:absolute"><filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.7" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg></body></html>

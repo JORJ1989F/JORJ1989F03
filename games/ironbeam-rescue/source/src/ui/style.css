@@ -1,4 +1,4 @@
-@font-face{font-family:Bungee;src:url(/fonts/bungee.woff2)}@font-face{font-family:Rubik;font-weight:400;src:url(/fonts/rubik400.woff2)}@font-face{font-family:Rubik;font-weight:500;src:url(/fonts/rubik500.woff2)}@font-face{font-family:Rubik;font-weight:700;src:url(/fonts/rubik700.woff2)}
+@font-face{font-display:swap;font-family:Bungee;src:url(/fonts/bungee.woff2)}@font-face{font-display:swap;font-family:Rubik;font-weight:400;src:url(/fonts/rubik400.woff2)}@font-face{font-display:swap;font-family:Rubik;font-weight:500;src:url(/fonts/rubik500.woff2)}@font-face{font-display:swap;font-family:Rubik;font-weight:700;src:url(/fonts/rubik700.woff2)}
 :root{--slate:#35404A;--chalk:#F5F5F0;--lemon:#FFE14D;--ember:#F0643C;--k:1;font-size:calc(clamp(16px,1.76vh,44px)*var(--k))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#12171c;color:var(--chalk);font:500 1rem Rubik,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 #c{position:fixed;inset:0;width:100vw;height:100vh;display:block}#hud,#ui,#touch{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:auto}

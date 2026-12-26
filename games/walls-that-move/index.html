@@ -1,6 +1,84 @@
 <!DOCTYPE html>
 <!-- Walls That Move. Produced by Jack Orville Rose Jr -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="author" content="Produced by Jack Orville Rose Jr"><link rel="icon" href="data:,"><title>Walls That Move</title>  <script type="module" crossorigin src="./assets/index-BsJqnd2P.js"></script>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/kalam-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/nunito-sans-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/nunito-sans-latin-600-normal.woff2" crossorigin>
+<link rel="prefetch" href="./models/world.bin">
+<link rel="prefetch" href="./tex/sand_a.webp">
+<link rel="prefetch" href="./tex/sand_n.webp">
+<link rel="prefetch" href="./tex/pebble_a.webp">
+<link rel="prefetch" href="./tex/pebble_n.webp">
+<link rel="prefetch" href="./tex/litter_a.webp">
+<link rel="prefetch" href="./tex/litter_n.webp">
+<link rel="prefetch" href="./tex/moss_a.webp">
+<link rel="prefetch" href="./tex/moss_n.webp">
+<link rel="prefetch" href="./tex/dirt_a.webp">
+<link rel="prefetch" href="./tex/dirt_n.webp">
+<link rel="prefetch" href="./tex/scree_a.webp">
+<link rel="prefetch" href="./tex/scree_n.webp">
+<link rel="prefetch" href="./tex/snow_a.webp">
+<link rel="prefetch" href="./tex/snow_n.webp">
+<link rel="prefetch" href="./tex/rock_a.webp">
+<link rel="prefetch" href="./tex/rock_n.webp">
+<link rel="prefetch" href="./models/rig_deer.bin">
+<link rel="prefetch" href="./models/rig_deer_l.bin">
+<link rel="prefetch" href="./models/rig_boar.bin">
+<link rel="prefetch" href="./models/rig_boar_l.bin">
+<link rel="prefetch" href="./models/rig_wolf.bin">
+<link rel="prefetch" href="./models/rig_wolf_l.bin">
+<link rel="prefetch" href="./models/rig_hare.bin">
+<link rel="prefetch" href="./models/rig_hare_l.bin">
+<link rel="prefetch" href="./models/rig_dog.bin">
+<link rel="prefetch" href="./models/rig_dog_l.bin">
+<link rel="prefetch" href="./models/rig_crow.bin">
+<link rel="prefetch" href="./models/rig_crow_l.bin">
+<link rel="prefetch" href="./models/rig_gull.bin">
+<link rel="prefetch" href="./models/rig_gull_l.bin">
+<link rel="prefetch" href="./models/rig_grouse.bin">
+<link rel="prefetch" href="./models/rig_grouse_l.bin">
+<link rel="prefetch" href="./models/rig_trout.bin">
+<link rel="prefetch" href="./models/rig_trout_l.bin">
+<link rel="prefetch" href="./models/rig_hand.bin">
+<link rel="prefetch" href="./models/rig_hand_l.bin">
+<link rel="preload" as="image" href="./tex/fur_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/fur_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ice_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ice_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_pine.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_spruce.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_birch.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_twig.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/bark_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/birch_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/bark_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/birch_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_grass.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_dry.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_fern.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_bush.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/metal_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/metal_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/f_reed.png" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/logend_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/logend_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plank_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plank_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/canvas_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/canvas_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rope_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rope_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/cutwood_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/cutwood_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/masonry_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/masonry_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/shingle_a.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/shingle_n.webp" crossorigin fetchpriority="low">
+<style>#loading{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="author" content="Produced by Jack Orville Rose Jr"><link rel="icon" href="data:,"><title>Walls That Move</title>  <script type="module" crossorigin src="./assets/index-BsJqnd2P.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D3CzVB6K.css">
 </head>
 <body data-dev="keys"><canvas id="c"></canvas><div id="hud"></div><div id="touch"></div><div id="menu"></div><div id="veil"></div><div id="white"></div>

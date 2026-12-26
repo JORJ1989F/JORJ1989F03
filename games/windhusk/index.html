@@ -1,6 +1,109 @@
 <!DOCTYPE html>
 <!-- WINDHUSK. Produced by Jack Orville Rose Jr. -->
-<html lang="en"><head><meta charset="utf-8"><title>Windhusk</title>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./gfx.js">
+<link rel="modulepreload" href="./world.js">
+<link rel="modulepreload" href="./play.js">
+<link rel="modulepreload" href="./map.js">
+<link rel="modulepreload" href="./audio.js">
+<link rel="modulepreload" href="./rooi.js">
+<link rel="modulepreload" href="./levels.js">
+<link rel="modulepreload" href="./data.js">
+<link rel="modulepreload" href="./lib/three.module.min.js">
+<link rel="modulepreload" href="./lib/GLTFLoader.js">
+<link rel="modulepreload" href="./lib/meshopt_decoder.module.js">
+<link rel="modulepreload" href="./lib/meshopt_simplifier.module.js">
+<link rel="modulepreload" href="./themes.js">
+<link rel="modulepreload" href="./core.js">
+<link rel="modulepreload" href="./build.js">
+<link rel="modulepreload" href="./props.js">
+<link rel="modulepreload" href="./kit.js">
+<link rel="modulepreload" href="./actors.js">
+<link rel="modulepreload" href="./lib/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./lib/three.core.min.js">
+<link rel="preload" as="font" type="font/woff2" href="./f/rakkas.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./f/alegreya-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./f/alegreya-700.woff2" crossorigin>
+<link rel="prefetch" href="./m/rooi.json">
+<link rel="prefetch" href="./m/rooi_hi.json">
+<link rel="prefetch" href="./flora.json">
+<link rel="prefetch" href="./m/food_pomegranate_01.json">
+<link rel="prefetch" href="./m/food_lychee_01.json">
+<link rel="prefetch" href="./m/food_avocado_01.json">
+<link rel="prefetch" href="./m/food_ginger_01.json">
+<link rel="prefetch" href="./m/sweet_potato.json">
+<link rel="prefetch" href="./m/wooden_bowl_02.json">
+<link rel="prefetch" href="./m/yellow_onion.json">
+<link rel="prefetch" href="./m/dead_quiver_branch_01.json">
+<link rel="prefetch" href="./m/dead_quiver_branch_02.json">
+<link rel="prefetch" href="./m/dry_quiver_leaf.json">
+<link rel="prefetch" href="./m/lambis_shell.json">
+<link rel="prefetch" href="./m/wicker_basket_02.json">
+<link rel="prefetch" href="./m/dry_branches_medium_01.json">
+<link rel="prefetch" href="./m/bull_head.json">
+<link rel="prefetch" href="./m/lion_head.json">
+<link rel="prefetch" href="./m/brass_diya_lantern.json">
+<link rel="prefetch" href="./m/brass_vase_03.json">
+<link rel="prefetch" href="./m/concrete_cat_statue.json">
+<link rel="prefetch" href="./m/food_apple_01.json">
+<link rel="prefetch" href="./m/large_castle_door.json">
+<link rel="prefetch" href="./m/wine_barrel_01.json">
+<link rel="prefetch" href="./m/planter_pot_clay.json">
+<link rel="prefetch" href="./m/gothic_statue.json">
+<link rel="prefetch" href="./m/g_namaqualand_boulder_03.json">
+<link rel="prefetch" href="./m/g_moon_rock_05.json">
+<link rel="prefetch" href="./m/g_moon_rock_02.json">
+<link rel="prefetch" href="./m/g_rock_09.json">
+<link rel="prefetch" href="./m/g_rock_07.json">
+<link rel="prefetch" href="./m/g_dead_tree_trunk.json">
+<link rel="preload" as="image" href="./t/old_planks_02_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/old_planks_02_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/medieval_wood_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/medieval_wood_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/knotted_pine_bark_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/knotted_pine_bark_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/castle_wall_varriation_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/castle_wall_varriation_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/medieval_blocks_05_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/medieval_blocks_05_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/mud_cracked_dry_03_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/mud_cracked_dry_03_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/rock_face_04_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/rock_face_04_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/dark_rock_02_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/dark_rock_02_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/marble_cliff_01_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/marble_cliff_01_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/cliff_side_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/cliff_side_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/rock_boulder_dry_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/rock_boulder_dry_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/riet_01_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/riet_01_n.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./t/flora_c.webp">
+<link rel="prefetch" href="./t/flora_n.webp">
+<link rel="prefetch" href="./t/flora_a.webp">
+<link rel="prefetch" href="./t/trees_c.webp">
+<link rel="prefetch" href="./t/trees_n.webp">
+<link rel="prefetch" href="./t/trees_a.webp">
+<link rel="preload" as="image" href="./t/withered_grass_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/withered_grass_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/sandstone_cracks_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/sandstone_cracks_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/dirt_aerial_03_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./t/dirt_aerial_03_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./s/evening_road_01_e.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./m/g_namaqualand_boulder_05.json">
+<link rel="prefetch" href="./m/g_dead_tree_trunk_02.json">
+<link rel="preload" as="image" href="./s/evening_road_01.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./m/g_namaqualand_cliff_01.json">
+<link rel="prefetch" href="./m/g_namaqualand_cliff_02.json">
+<link rel="prefetch" href="./m/Lantern_01.json">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<title>Windhusk</title>
 <meta name="claude:search" content="Windhusk is a full side-scrolling platform game in realistic 3D. You play Rooi, a caracal who runs, leaps and pounces through 75 stages with 96 ways out, across flower fields, caves, forests, canyons, ash and sky, to free seven stolen winds. Keyboard, controller and touch. Saves in the browser.">
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <meta name="viewport" content="width=device-width,initial-scale=1">
