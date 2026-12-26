@@ -13,7 +13,8 @@ export function fieldbook(cfg) {
   const task = () => cfg.daily[Math.floor(new Date().setHours(12, 0, 0, 0) / 864e5) % cfg.daily.length];
   function tick() {
     const s = load(), [, stat, amount] = task(), today = dayKey(new Date()), slot = cfg.slot ? cfg.slot(read) : 0;
-    const now = +stat(s) || 0;
+    let now = 0;
+    try { now = +stat(s) || 0; } catch { /* no save yet */ }
     if (own.day !== today || own.slot !== slot || own.base == null || now < own.base) {
       if (own.day !== today) own.done = false;
       own.day = today; own.slot = slot; own.base = now;
