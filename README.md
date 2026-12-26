@@ -4,7 +4,7 @@ Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps a
 
 Produced by Jack Orville Rose Jr
 
-This repo holds 22 games and apps, about 938 MB in all.
+This repo holds 23 games and apps, about 938 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ This repo holds 22 games and apps, about 938 MB in all.
 | Time Served | `games/time-served/` |  |
 | Walls That Move | `games/walls-that-move/` |  |
 | Windhusk | `games/windhusk/` |  |
+| Windmill Isles | `games/windmill-isles/` |  |
 
 ## Good to know
 
