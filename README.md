@@ -30,6 +30,7 @@ This repo holds 22 games and apps, about 938 MB in all.
 | Time Served | `games/time-served/` |  |
 | Walls That Move | `games/walls-that-move/` |  |
 | Windhusk | `games/windhusk/` |  |
+| Windmill Isles | `games/windmill-isles/` |  |
 
 ## Good to know
 
