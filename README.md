@@ -4,7 +4,7 @@ Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps a
 
 Produced by Jack Orville Rose Jr
 
-This repo holds 23 games and apps, about 938 MB in all.
+This repo holds 22 games and apps, about 910 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -19,7 +19,6 @@ This repo holds 23 games and apps, about 938 MB in all.
 | Jingle Jungle Jam | `games/jingle-jungle-jam/` |  |
 | Lantern Run | `games/lantern-run/` |  |
 | Liberty ’95 | `games/liberty-95/` |  |
-| Lodgepole | `games/lodgepole/` |  |
 | Millrace | `games/millrace/` |  |
 | Nobody’s Purrfect | `games/nobodys-purrfect/` | `game-data` branch |
 | OneShotE | `games/one-shot-e/` |  |
