@@ -10,7 +10,7 @@ const Photo={ready:false,
    for(let j=0;j<3;j++){d=px(b,j*w,w);for(let i=0;i<N*N*4;i+=4)D[o+i+j]=d[i]}q.c=q.n=null}
   const arr=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,N,N,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=min(Gfx.big?16:4,Gfx.r.capabilities.getMaxAnisotropy());t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null;t.onUpdate=null};return t};
   U.uPC.value=arr(C,true);U.uPN.value=arr(D,false);
-  for(const[k,u]of[['fir','uFir'],['leaf','uLeaf'],['fine','uFine'],['grass','uGr']]){const t=new THREE.Texture(await img(PHOTO[k].c));t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.premultiplyAlpha=false;t.needsUpdate=true;U[u].value=t}
+  for(const[k,u]of[['fir','uFir'],['leaf','uLeaf'],['fine','uFine'],['grass','uGr']]){const t=new THREE.Texture(await img0(PHOTO[k].c));t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.premultiplyAlpha=false;t.needsUpdate=true;U[u].value=t}
   this.ready=true}};
 // ---------- trees and plants: photographed bark on real limbs, photographed twigs as leaves ----------
 class Plant{constructor(seed){this.p=[];this.n=[];this.c=[];this.u=[];this.r=rng(seed)}
