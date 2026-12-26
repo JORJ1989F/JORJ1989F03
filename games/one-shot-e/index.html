@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/pop.js"></script><script src="pad-config.js"></script><script src="../shared/hubpad.js" data-app="random-gift"></script>
+<head><script src="../shared/gamekit.js" data-game="one-shot-e" data-move="wasd" data-btn="Talk:KeyE,Run:ShiftLeft,Journal:KeyJ"></script>
+<script src="../shared/pop.js"></script><script src="pad-config.js"></script><script src="../shared/hubpad.js" data-app="random-gift"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
@@ -155,7 +156,7 @@ const store = { get(k, d){ try { const v = localStorage.getItem("oneshote:"+k); 
                 set(k, v){ try { localStorage.setItem("oneshote:"+k, v); } catch(e){} } };
 const ua = navigator.userAgent;
 const isTouchDevice = (navigator.maxTouchPoints > 1 && /Mac|iPhone|iPad|Android/.test(ua+navigator.platform)) || matchMedia("(pointer: coarse)").matches;
-let UNLOCK = store.get("unlock", "off") === "on";
+let UNLOCK = !!window.GK_ALL || store.get("unlock", "off") === "on";
 const mobCap = () => UNLOCK ? MODES.length - 1 : MOBILE_MAX;
 let mobilePref = store.get("mobile", "auto");
 let mobile = false;

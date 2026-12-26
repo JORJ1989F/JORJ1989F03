@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/stamp.js" data-updated="2026-12-25 04:58 ET"></script><script src="../shared/hubpad.js" data-app="animation/apps/claystudiomax"></script>
+<head><script src="../shared/gamekit.js" data-game="claystudio-max" data-kind="app"></script>
+<script src="../shared/hubpad.js" data-app="animation/apps/claystudiomax"></script>
 <meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="image" href="./thumbs/art/start.jpg" fetchpriority="low">
@@ -3439,7 +3440,7 @@ async function init() {
   hist = [snapshot()]; hi = 0; refresh(); $('#load').remove(); requestAnimationFrame(loop);
   if (PC) buildMenus();
   if (flag.get('clay.nostart')) { if (!flag.get('clay.tut') && !S.frames.length) startTut(); } else splash();
-  if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.)/.test(location.href)) try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
+  if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.)/.test(location.href)) try { /* no offline copy */ } catch (e) { }
 }
 window.clay = { __glb: a => exportGLB(a, geoOf), __draw: () => draw(), __finish: () => gl.finish(), S, ui, cam, snap, magic, play, stopPlay, setMode, addActor, makeActor, loadMap, commit, undo, redo, saveVideo, saveGLB, saveMovie, openMovie, addGLB, pick, KIT, SPOOKY, PUPPETS, DEMOS, WHATS_NEW, WHATS_NEW_V2, BRICKS, two, exportAVI, exportFLV, exportSheet, pausePlay, startPage, openPause, gotoFrame, loadDemo, insertMove, applyPreset, extras, rigOf, nudge, addKit, setTerrain, T_SHAPES, SKY100, get DATA() { return DATA; }, get stock() { return STOCK_GLB; } };
 init().catch(e => { console.error(e); const l = $('#load'); if (l) l.textContent = 'Something went wrong. Close this and open it again.'; });
