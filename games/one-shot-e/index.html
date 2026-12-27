@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><script src="../shared/gamekit.js" data-game="one-shot-e" data-move="wasd" data-btn="Talk:KeyE,Run:ShiftLeft,Journal:KeyJ"></script>
+<script src="../shared/rumble.js" data-power="0.7" data-map='{"gift":"good","friend":"good"}'></script>
 <script src="../shared/pop.js"></script><script src="pad-config.js"></script><script src="../shared/hubpad.js" data-app="random-gift"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
@@ -149,7 +150,7 @@ const MODES = [
   { id:"super",   name:"Supercomputer", tex:512, oct:7, dens:10,  shadows:1, sway:1, fx:3, light:1, dpr:2.5, view:1.0, desc:"10x props, maximum terrain resolution, 7 noise layers. Needs a strong GPU/CPU." },
 ];
 const MOBILE_MAX = 3; // iPhones are capped at High so they hold 60fps without overheating
-const DEFAULT_MODE = 2; // Medium
+const DEFAULT_MODE = 1; // Low: smooth on slow computers and phones
 
 /* ---------------------------------------------------------------- state / settings */
 const store = { get(k, d){ try { const v = localStorage.getItem("oneshote:"+k); return v===null?d:v; } catch(e){ return d; } },
@@ -1830,7 +1831,7 @@ function musicTick(){
 }
 function beep(f, dur, vol, delay, type){ const c = AU.ctx; if (!c) return; const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + (delay || 0); o.type = type || "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); o.connect(g); g.connect(AU.sfx); o.start(t0); o.stop(t0 + dur + .05); }
 function noiseHit(freq, dur, vol, type){ const c = AU.ctx; if (!c) return; const s = c.createBufferSource(); s.buffer = AU.noise; const f = c.createBiquadFilter(); f.type = type || "bandpass"; f.frequency.value = freq; const g = c.createGain(), t0 = c.currentTime; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); s.connect(f); f.connect(g); g.connect(AU.sfx); s.start(t0, Math.random()); s.stop(t0 + dur + .02); }
-function sfx(k, ground){
+function sfx(k, ground){window.Rumble&&Rumble.sfx(k);
   if (!AU.ctx || !AU.soundOn) return;
   if (k === "gift"){ [660, 880, 1100, 1320].forEach((f, i) => beep(f, .5, .22, i*.07, "triangle")); }
   else if (k === "talk"){ beep(520, .09, .14, 0, "square"); beep(680, .12, .12, .08, "square"); }

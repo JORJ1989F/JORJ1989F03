@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="lantern-run" data-move="arrows" data-btn="Jump:KeyZ,Flare:KeyX,Run:ShiftLeft,OK:Enter" data-touch="kit" data-hide="#touch"></script>
+<html lang="en"><head><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="lantern-run" data-move="arrows" data-btn="Jump:KeyZ,Flare:KeyX,Run:ShiftLeft,OK:Enter" data-touch="kit" data-hide="#touch" data-look="cap:1.1"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
@@ -2927,5 +2928,5 @@ function boot() {
 }
 
 boot();
-</script><script src="../shared/glowfx.js"></script><script>GlowFX.attach(document.getElementById("c"),{pixel:true,bloom:.26,knee:.82,haze:.16,hazeCol:[.02,.015,.05],grain:0,vig:.3,sat:1.08,relief:.45,depth:.35});</script>
+</script><script src="../shared/glowfx.js" data-look='{"start":0}'></script><script>GlowFX.attach(document.getElementById("c"),{pixel:true,bloom:.26,knee:.82,haze:.16,hazeCol:[.02,.015,.05],grain:0,vig:.3,sat:1.08,relief:.45,depth:.35});</script>
 <script type="module" src="./field.js?v=1"></script></body></html>

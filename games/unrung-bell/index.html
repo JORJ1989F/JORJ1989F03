@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="unrung-bell" data-move="wasd" data-btn="Strike:Space,Roll:ShiftLeft" data-levels="story"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="unrung-bell" data-move="wasd" data-btn="Strike:Space,Roll:ShiftLeft" data-levels="story" data-look="cap:1.1"></script>
+<script src="../shared/rumble.js" data-map='{"bell":"bump","hurt":"hurt","mallet":"hurt","pipe":"","solve":"good","roll":"bump","bow":"tap"}'></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
@@ -98,7 +99,7 @@ const Snd={ac:null,mus:.6,sfx:.8,song:null,step:0,next:0,mute:false,
     s.connect(f);f.connect(g);g.connect(out||this.sg);s.start(t,Math.random()*.5);s.stop(t+d+.02)},
   bell(f,t,v=.3,d=2.2,out){this.tone(f,t,d,v,'sine',out);this.tone(f*2.01,t,d*.6,v*.45,'sine',out);this.tone(f*2.76,t,d*.35,v*.3,'sine',out);this.tone(f*5.4,t,.12,v*.2,'sine',out)},
   pluck(f,t,v,out){this.tone(f,t,.42,v,'triangle',out);this.tone(f*2,t,.18,v*.3,'square',out)},
-  fx(n,p=1){ if(!this.ac||G.headless)return;const t=this.ac.currentTime,s=this;
+  fx(n,p=1){window.Rumble&&Rumble.sfx(n); if(!this.ac||G.headless)return;const t=this.ac.currentTime,s=this;
     ({swing(){s.noise(t,.12,.25,1800*p)},hit(){s.noise(t,.09,.5,900);s.tone(180,t,.1,.4,'square',0,70)},
       clang(){s.bell(900*p,t,.16,.35);s.noise(t,.05,.3,4000)},hurt(){s.tone(300,t,.22,.4,'sawtooth',0,90)},
       die(){s.noise(t,.25,.4,600);s.tone(420,t,.28,.25,'triangle',0,60)},coin(){s.bell(1320*p,t,.12,.25);s.bell(1760*p,t+.06,.12,.3)},
@@ -2129,5 +2130,5 @@ function housePixP(v){return S_('house'+v,()=>{const c=mk(54,58),g=c.getContext(
   P(9,4,36,3,I);P(10,5,34,1,R0[3]);P(0,34,54,1,I);P(6,35,42,2,'rgba(43,27,59,.35)');
   if(v%2===0)for(let i=0;i<26;i++){const x=44+floor(hsh(i,v,1)*6),y=22+floor(hsh(i,v,2)*30);P(x,y,2,2,['#3f5a34','#56763a','#6f9342'][i%3]);P(x,y,1,1,'#8fb04e')}return c})}
 boot();
-</script><script src="../shared/glowfx.js" data-for="#game" data-look='{"relief":0.6,"depth":0.45,"bloom":0.14,"knee":0.86,"rays":0,"haze":0,"grain":0.008,"vig":0.3,"sat":1.02,"warm":0.3}'></script>
+</script><script src="../shared/glowfx.js" data-for="#game" data-look='{"start":0,"relief":0.6,"depth":0.45,"bloom":0.14,"knee":0.86,"rays":0,"haze":0,"grain":0.008,"vig":0.3,"sat":1.02,"warm":0.3}'></script>
 <script type="module" src="./field.js?v=1"></script></body></html>

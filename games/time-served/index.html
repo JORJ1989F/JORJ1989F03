@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<!-- TIME SERVED 3.0 — Produced by Jack Orville Rose Jr --><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="time-served" data-levels="story"></script>
+<!-- TIME SERVED 3.0 — Produced by Jack Orville Rose Jr --><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="time-served" data-levels="story" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0f12">
 <title>Time Served</title>
@@ -275,7 +276,7 @@ body.touchUI #timebar{top:auto;bottom:0;left:0;max-width:none}body.touchUI #time
   <footer><button type="button" id="tback">Back</button><button type="submit" id="go">Go to court</button></footer></form>
  <p class="disc">Produced by Jack Orville Rose Jr. The characters are fictional adults. Most rules and prices are approximations, and none of this is legal advice.</p></div></div>
 <div id="court"><div class="cbox"><div id="ctext"></div><div style="text-align:right"><button id="cskip">Skip</button> <button id="cnext">Next ▸</button></div></div></div>
-<script src="../shared/truelight.js" data-look='{"detail":0.9,"scale":0.4,"bump":0.8,"gloss":0.6,"ao":0.9,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.9,"scale":0.4,"bump":0.8,"gloss":0.6,"ao":0.9,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script>
 (function(G){
 'use strict';
@@ -1247,7 +1248,7 @@ const auxCams=[0,1,2,3].map(()=>new THREE.PerspectiveCamera(70,1,0.05,200));
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 const hemi=new THREE.HemisphereLight(0xdfe8ff,0x40362c,0.9);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff2dd,1.4);sun.position.set(20,30,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sun=new THREE.DirectionalLight(0xfff2dd,1.4);sun.position.set(20,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:120});scene.add(sun);scene.add(sun.target);
 const indoor=new THREE.AmbientLight(0xcfd8e0,0.35);scene.add(indoor);
 
@@ -1823,7 +1824,7 @@ const CINE=(()=>{const ok=renderer.capabilities.isWebGL2;if(!ok)return{ok:false}
       gl_FragColor.rgb+=(h(gl_FragCoord.xy)-.5)*grain;}`});
   const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);quad.frustumCulled=false;const sc=new THREE.Scene();sc.add(quad);
   return{ok:true,rtc,rfx,rrf,fx,rf,mat,V,quad,sc,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1)}})();
-const QUAL={pr:Math.min(devicePixelRatio,1.75),acc:0,n:0,cool:0,bloom:true,tier:3};
+const QUAL={pr:Math.min(devicePixelRatio,1.75),acc:0,n:0,cool:0,bloom:true,tier:1};
 function cineOn(){return CINE.ok&&CFG.fun&&CFG.fun.cine!==false}
 function finalRender(cam,t,dt){
   // when the frame rate sags, drop the costly light effects one at a time, then the resolution; bring them back when there is headroom

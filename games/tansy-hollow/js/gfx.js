@@ -109,7 +109,7 @@ export class Gfx{
   constructor(canvas){
     this.r=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFShadowMap;this.r.setClearColor('#cfe8f2');
     this.scene=new T.Scene();this.scene.fog=new T.Fog('#cde',60,190);this.cam=new T.PerspectiveCamera(38,16/9,.3,700);
-    this.sun=new T.DirectionalLight('#fff',3);this.sun.castShadow=true;const s=this.sun.shadow;s.mapSize.set(2048,2048);s.bias=-.0006;s.normalBias=.035;s.radius=2.2;s.camera.near=1;s.camera.far=170;
+    this.sun=new T.DirectionalLight('#fff',3);this.sun.castShadow=true;const s=this.sun.shadow;s.mapSize.set(1024, 1024);s.bias=-.0006;s.normalBias=.035;s.radius=2.2;s.camera.near=1;s.camera.far=170;
     this.hemi=new T.HemisphereLight('#bde','#775',1.4);this.scene.add(this.sun,this.sun.target,this.hemi);this.sky=makeSky();this.scene.add(this.sky);
     this.lights=[];for(let i=0;i<6;i++){const l=new T.PointLight('#ffb765',0,13,1.6);this.lights.push(l);this.scene.add(l)}
     this.lampPos=[];this.tune('high');this.shadowR=26}

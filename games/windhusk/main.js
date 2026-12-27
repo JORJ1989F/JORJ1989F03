@@ -46,7 +46,7 @@ const rep = {}; function pad(now) {
 // ---------- game ----------
 const au = new Audio_(); let gfx, M, P, data = {}, mode = 'load', cur = null, last = 0; const hudS = {};
 const mobile = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 900;
-function applyQ() { const q = set.q == 'auto' ? (auto.level ?? (mobile ? 0 : 2)) : +set.q; setQuality(q); if (gfx) { gfx.dyn = 1; gfx.resize(); } }
+function applyQ() { const q = set.q == 'auto' ? (auto.level ?? 0) : +set.q; setQuality(q); if (gfx) { gfx.dyn = 1; gfx.resize(); } }
 const auto = { level: undefined, ms: 16, n: 0 }; function pace(ms) { if (ms > 250 || mode == 'load') return; auto.ms += (ms - auto.ms) * .05; if (++auto.n < 45) return; auto.n = 0; if (set.q != 'auto') return; if (auto.ms > 21.5) { if (gfx.dyn > .62) gfx.dyn = Math.max(.6, gfx.dyn * .86); else if (Q.level > 0) { auto.level = Q.level - 1; setQuality(auto.level); gfx.dyn = .85; } gfx.resize(); auto.ms = 16; auto.n = -30; } else if (auto.ms < 12.5 && gfx.dyn < 1) { gfx.dyn = Math.min(1, gfx.dyn + .07); gfx.resize(); } }
 const say = (t, s = 3.4) => { const e = $('#say'); e.textContent = t; e.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => e.hidden = true, s * 1000); };
 const FE = c => `<svg viewBox="0 0 24 24" class="${c}"><path d="M4 21C5 12 10 5 20 3c0 9-5 14-12 15z" fill="#2fb3a8"/><circle cx="15" cy="8" r="2.6" fill="#dc9a2c"/><circle cx="15" cy="8" r="1.2" fill="#1a2a5a"/><path d="M4 21L16 7" stroke="#efe6d0" stroke-width="1.2" fill="none"/></svg>`;
