@@ -19,20 +19,38 @@ const SAVE_KEY='ember-sky-1';
 // inside the Game library page (opened with ?library) the game offers its own way back
 const LIB=/[?&]library\b/.test(location.search)&&parent!==window,libSay=m=>{try{parent.postMessage(m,location.origin)}catch(e){}},libItem=()=>LIB?[{t:'Back to library',f:()=>{save();libSay({type:'library:exit'})}}]:[];
 if(LIB)libSay({type:'library:back',show:false});
-let SV={v:1,at:{},best:{},opt:{mus:6,sfx:8,sens:5,invert:false,diff:1,detail:0,shake:true}};
-function load(){try{const r=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(r&&r.v===1){SV={...SV,...r,opt:{...SV.opt,...(r.opt||{})}}}}catch(e){}}
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SV))}catch(e){}}
+// A new player starts in a window a third of the screen, set to 4K, with the effects off: the sharpest picture for the least work.
+// A phone or tablet starts filling the screen at Auto. opt.d says these starting settings have been given once; after that the player's own choices stay.
+const COARSE=!!(window.Box&&Box.coarse),OPT0=()=>({mus:6,sfx:8,sens:5,invert:false,diff:1,detail:COARSE?0:4,shake:true,fx:0,win:COARSE?'full':'third',dyn:true,d:2});
+let SV={v:1,at:{},best:{},opt:OPT0()},SV_NOTE='',SAVE_OK=true;
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),whole=(v,a,b,d)=>Number.isFinite(+v)&&v!==null&&v!==''&&typeof v!=='boolean'?clamp(round(+v),a,b):d;
+// Whatever was read from storage is put right here, so one wrong value can never stop the game from starting.
+function tidy(){const o=isObj(SV.opt)?SV.opt:(SV.opt={}),d=OPT0();
+ if(o.d!==2){o.d=2;o.detail=d.detail;o.fx=0;o.win=d.win;if(typeof o.dyn!=='boolean')o.dyn=true}
+ for(const[k,a,b]of[['mus',0,10],['sfx',0,10],['sens',1,10],['diff',0,2],['detail',0,5],['fx',0,1]])o[k]=whole(o[k],a,b,d[k]);
+ for(const k of['invert','shake','dyn'])o[k]=typeof o[k]==='boolean'?o[k]:d[k];if(!['third','half','two','full'].includes(o.win))o.win=d.win;
+ for(const k of['at','best'])if(!isObj(SV[k]))SV[k]={};for(const k in SV.at)SV.at[k]=whole(SV.at[k],0,12,0);for(const k in SV.best)SV.best[k]=whole(SV.best[k],0,1e9,0);
+ for(const k of['wv','uap','seen'])if(SV[k]!==undefined&&!isObj(SV[k]))delete SV[k];if(SV.wv)for(const k in SV.wv){const q=SV.wv[k];if(!Array.isArray(q)||!(whole(k,0,139,-1)>=0))delete SV.wv[k];else SV.wv[k]=[whole(q[0],0,3,0),whole(q[1],0,1e9,0)]}
+ if(SV.al!==undefined)SV.al=Array.isArray(SV.al)?[whole(SV.al[0],0,12,0)]:undefined;if(SV.al===undefined)delete SV.al;if(SV.wl!==undefined)SV.wl=whole(SV.wl,0,139,0);
+ const r=SV.run;SV.run=isObj(r)&&whole(r.ti,0,2,-1)>=0?{ti:whole(r.ti,0,2,0),pi:whole(r.pi,0,9,0),score:whole(r.score,0,1e9,0)}:null;SV.v=1}
+function load(){let raw=null,r=null;try{raw=localStorage.getItem(SAVE_KEY)}catch(e){SAVE_OK=false}
+ if(raw){try{r=JSON.parse(raw)}catch(e){r=undefined}
+  if(isObj(r)&&r.v===1){SV={...SV,...r,opt:{...SV.opt,...(isObj(r.opt)?r.opt:{})}};if(!isObj(r.opt)||r.opt.d!==2)SV.opt.d=0}
+  // a save that cannot be read is set aside, not thrown away, and the title screen says so
+  else{try{localStorage.setItem(SAVE_KEY+'.bad',raw)}catch(e){}SV_NOTE='The saved game on this computer could not be read, so it has been set aside and a new one started.'}}
+ try{tidy()}catch(e){SV={v:1,at:{},best:{},opt:OPT0(),run:null}}if(window.Box&&Box.mode!==SV.opt.win)Box.set(SV.opt.win)}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SV));SAVE_OK=true}catch(e){SAVE_OK=false}}
 const OPT=()=>SV.opt;
 
 // ---------- input: keyboard, mouse, controller, touch, all into one state ----------
 const In={k:{},hit:{},dx:0,dy:0,mb:0,lock:false,ts:{mx:0,mz:0,ax:0,ay:0,fire:0,alt:0,up:0},ramp:0,last:'key',
  I:{mx:0,mz:0,dyaw:0,dpitch:0,fire:0,alt:0,up:0},
  KEYS:{KeyW:'f',KeyS:'b',KeyA:'l',KeyD:'r',ArrowUp:'au',ArrowDown:'ad',ArrowLeft:'al',ArrowRight:'ar',Space:'fire',KeyJ:'fire',ShiftLeft:'alt',ShiftRight:'alt',KeyK:'alt',KeyE:'up',KeyQ:'dn',KeyR:'up',KeyF:'dn',Escape:'pause',KeyP:'pause',Enter:'ok',NumpadEnter:'ok',Backspace:'back'},
- init(cv){addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const a=this.KEYS[e.code];if(!a)return;e.preventDefault();if(!this.k[a])this.hit[a]=1;this.k[a]=1;this.last='key';Snd.on()});
+ init(cv){addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const a=this.KEYS[e.code];if(!a)return;e.preventDefault();if(!this.k[a])this.hit[a]=(this.hit[a]||0)+1;this.k[a]=1;this.last='key';Snd.on()});
   addEventListener('keyup',e=>{const a=this.KEYS[e.code];if(a)this.k[a]=0});addEventListener('blur',()=>{this.k={};this.mb=0});
   cv.addEventListener('mousedown',e=>{Snd.on();if(G.mode==='play'){this.mb|=e.button===2?2:1;if(!this.lock&&cv.requestPointerLock){try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(x){}}}e.preventDefault()});
   addEventListener('mouseup',e=>{this.mb&=~(e.button===2?2:1)});cv.addEventListener('contextmenu',e=>e.preventDefault());
-  document.addEventListener('pointerlockchange',()=>{this.lock=document.pointerLockElement===cv;if(!this.lock)this.mb=0});
+  document.addEventListener('pointerlockchange',()=>{const was=this.lock;this.lock=document.pointerLockElement===cv;if(!this.lock){this.mb=0;if(was&&G.mode==='play'&&!G.auto)UI.pause()}});
   addEventListener('mousemove',e=>{if(this.lock||(this.mb&&G.mode==='play')){this.dx+=e.movementX;this.dy+=e.movementY;this.last='mouse'}})},
  pad(){const ps=navigator.getGamepads?navigator.getGamepads():[];for(const p of ps)if(p&&p.connected&&p.buttons.length>9)return p;return null},
  poll(dt){const I=this.I,k=this.k,o=OPT(),dz=v=>abs(v)<.16?0:(v-sign(v)*.16)/.84;let mx=(k.r?1:0)-(k.l?1:0),mz=(k.f?1:0)-(k.b?1:0),ax=(k.ar?1:0)-(k.al?1:0),ay=(k.au?1:0)-(k.ad?1:0),fire=k.fire||this.mb&1,alt=k.alt||this.mb&2,up=(k.up?1:0)-(k.dn?1:0);
@@ -68,7 +86,7 @@ const Snd={c:null,m:null,sfxG:null,musG:null,loops:{},
   const t=this.c.currentTime;L.a.gain.setTargetAtTime(on?g*.16:0,t,.15);if(n==='rotor'){L.lfo.frequency.setTargetAtTime(11+rate*4,t,.2);L.fl.frequency.setTargetAtTime(500+rate*500,t,.2)}else{L.src.frequency.setTargetAtTime(n==='jet'?90+rate*70:44+rate*46,t,.15);L.fl.frequency.setTargetAtTime(n==='jet'?900+rate*1600:260+rate*500,t,.15)}},
  quiet(){for(const n in this.loops)this.loop(n,false)},
  // a slow pulse of music that tightens when there is fighting
- heat:0,music(){const c=this.c;let step=0;const S=[0,3,7,10,12,10,7,3],B=[0,0,-4,-4,-2,-2,-7,-7];const tick=()=>{if(!this.c)return;const t=c.currentTime+.06,h=this.heat,bar=floor(step/8)%8,root=110*pow(2,B[bar]/12);
+ heat:0,music(){const c=this.c;let step=0;const S=[0,3,7,10,12,10,7,3],B=[0,0,-4,-4,-2,-2,-7,-7];const tick=()=>{if(!this.c)return;if(OPT().mus<=0||c.state!=='running'){step++;setTimeout(tick,270);return}const t=c.currentTime+.06,h=this.heat,bar=floor(step/8)%8,root=110*pow(2,B[bar]/12);
    if(step%8===0){const o=c.createOscillator(),a=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=root/2;f.type='lowpass';f.frequency.value=260+h*500;a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(.5,t+.4);a.gain.linearRampToValueAtTime(.0001,t+2.1);o.connect(f);f.connect(a);a.connect(this.musG);o.start(t);o.stop(t+2.2)}
    if(h>.15||step%2===0){const o=c.createOscillator(),a=c.createGain();o.type='triangle';o.frequency.value=root*2*pow(2,S[step%8]/12);a.gain.setValueAtTime(.16+h*.2,t);a.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(a);a.connect(this.musG);o.start(t);o.stop(t+.25)}
    if(h>.4&&step%4===0){const s=c.createBufferSource(),f=c.createBiquadFilter(),a=c.createGain();s.buffer=this.noise;f.type='lowpass';f.frequency.value=180;a.gain.setValueAtTime(.9,t);a.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(f);f.connect(a);a.connect(this.musG);s.start(t);s.stop(t+.2)}

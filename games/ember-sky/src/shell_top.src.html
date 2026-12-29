@@ -1,10 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-
+<meta charset="utf-8"><!--@kit-->
+<script>/* The play window, and an early start on the pictures. Produced by Jack Orville Rose Jr
+   Game, title and every menu live inside one box. It starts at a third of the screen, set to 4K, with the effects off. Options, Picture changes it.
+   On a phone or tablet the box always fills the screen. The sizes are kept in --bx, --by, --bw and --bh, and the page measures everything from the box. */
+(function(){var o={};try{var s=JSON.parse(localStorage.getItem('ember-sky-1'));if(s&&typeof s==='object'&&s.opt&&typeof s.opt==='object')o=s.opt}catch(e){}
+var coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
+/* effects off also switches off the library's stand-out outlines (pop.js reads this as it loads) */
+if(!(o.d===2&&o.fx))window.PopLook={on:0};
+var F={third:1/3,half:1/2,two:2/3,full:1},R=document.documentElement;
+var B=window.Box={coarse:coarse,x:0,y:0,w:innerWidth,h:innerHeight,fills:true,mode:o.d===2&&F[o.win]?o.win:(coarse?'full':'third'),pick:null,
+ apply:function(){var W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),f=F[B.mode]||1,fs=document.fullscreenElement||document.webkitFullscreenElement;
+  if(coarse||fs||f>=1){B.x=B.y=0;B.w=W;B.h=H}
+  else{var w=Math.min(W,Math.max(640,Math.round((screen.width||W)*f))),h=Math.min(H,Math.max(360,Math.round((screen.height||H)*f)));B.w=w;B.h=h;B.x=Math.round((W-w)/2);B.y=Math.round((H-h)/2)}
+  B.fills=B.w>=W-8&&B.h>=H-8;var S=R.style;S.setProperty('--bx',B.x+'px');S.setProperty('--by',B.y+'px');S.setProperty('--bw',B.w+'px');S.setProperty('--bh',B.h+'px');R.classList.toggle('boxed',!B.fills)},
+ set:function(m){if(F[m])B.mode=m;B.apply();dispatchEvent(new Event('resize'))}};
+B.apply();addEventListener('resize',B.apply,true);
+['fullscreenchange','webkitfullscreenchange'].forEach(function(n){document.addEventListener(n,function(){B.apply();dispatchEvent(new Event('resize'))})});
+addEventListener('click',function(e){if(e.target&&e.target.id==='matfill'){B.set('full');if(B.pick)B.pick('full')}});})();
+/* One ground picture into the two blocks of dots the shaders read: colour with height beside it, and three grey pictures side by side
+   (two for the slope of the surface, one for how rough it is). It has to stand alone, because it is also handed to the worker as text. */
+function PH_LAYER(cx,N,a,b){var px=function(i,sx,sw){cx.clearRect(0,0,N,N);cx.drawImage(i,sx,0,sw,i.height,0,0,N,N);return cx.getImageData(0,0,N,N).data};
+ var n=N*N*4,C=new Uint8Array(n),D=new Uint8Array(n),w=b.width/3,d=px(a,0,a.width),mx=0,mn=255,i,j,L;
+ for(i=0;i<n;i+=64){L=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(L>mx)mx=L;if(L<mn)mn=L}var k=255/Math.max(1,mx-mn);
+ for(i=0;i<n;i+=4){C[i]=d[i];C[i+1]=d[i+1];C[i+2]=d[i+2];C[i+3]=(d[i]*.3+d[i+1]*.59+d[i+2]*.11-mn)*k}
+ for(j=0;j<3;j++){d=px(b,j*w,w);for(i=0;i<n;i+=4)D[i+j]=d[i]}return[C,D]}
+/* The worker is started here, before the 3D library has even been read, so photo.bin is on its way from the first moment. It waits to be told
+   how big the pictures should be, then sends them back one at a time. The page copes without it (Photo.load in the game code). */
+(function(){if(window.ONEFILE||!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap||/[?&]noworker\b/.test(location.search))return;
+ var work=function(){var file=fetch(U).then(function(r){if(!r.ok)throw new Error('photo.bin '+r.status);return r.arrayBuffer()});file.catch(function(){});
+  onmessage=function(e){var m=e.data;file.then(function(buf){if(buf.byteLength!==m.size)throw new Error('photo.bin is cut short');
+    var u=new Uint8Array(buf),L=m.L,N=m.N,J=[],bm=function(q){return createImageBitmap(new Blob([u.subarray(q[0],q[0]+q[1])],{type:'image/webp'}))},job=function(l){return l<L.length?J[l]||(J[l]=Promise.all([bm(L[l].c),bm(L[l].n)])):null};
+    var small=m.S.map(function(q){return buf.slice(q[0],q[0]+q[1])});postMessage({small:small},small);
+    var cx=new OffscreenCanvas(N,N).getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high';
+    var step=function(l){if(l>=L.length){postMessage({done:1});return}job(l+1);job(l+2);return job(l).then(function(p){var r=PH_LAYER(cx,N,p[0],p[1]);p[0].close();p[1].close();J[l]=null;postMessage({l:l,C:r[0].buffer,D:r[1].buffer},[r[0].buffer,r[1].buffer]);return step(l+1)})};
+    return step(0)}).catch(function(x){postMessage({err:String(x&&x.message||x)})})}};
+ try{var src='var U='+JSON.stringify(new URL('photo.bin',location.href).href)+';var PH_LAYER='+PH_LAYER.toString()+';('+work.toString()+')()',url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(url);
+  w.onerror=function(){w.dead=1};window.PhotoWorker=w;setTimeout(function(){URL.revokeObjectURL(url)},15000)}catch(e){}})();</script>
+<!--@library-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="author" content="Jack Orville Rose Jr">
+<meta name="version" content="1.2">
 <meta name="claude:search" content="Ember Sky is a 3D arcade combat game played in the browser. Across three theatres and thirty phases you defend an outpost from a flak gun, fly a helicopter gunship, drive an armoured car and fly a jet against invading alien craft. Similar to late-1990s arcade shooters where you defend a base from alien fighters. Keyboard, mouse, gamepad and touch.">
 <title>Ember Sky</title>
 <!-- Produced by Jack Orville Rose Jr -->
@@ -12,53 +49,76 @@
 /* Barlow Condensed, SIL Open Font License */
 @font-face{font-family:'Barlow Condensed';font-weight:600;font-display:block;src:url(data:font/woff2;base64,@@B6@@)}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:block;src:url(data:font/woff2;base64,@@B7@@)}
+/* One idea runs through every sheet: the tracer. A short streak, white-hot at the tip with an ember tail, marks the row you are on,
+   heads each sheet, splits the name on the title and fills the belt of rounds while the game starts. Everything else stays slate and quiet. */
 :root{color-scheme:dark;
- --slate:#11161c;   /* briefing board: every sheet */
- --slate2:#1b232c;  /* the row you are on */
- --rule:#34404c;    /* dividers */
+ --slate:#0e1319;   /* every sheet */
+ --slate2:#182029;  /* raised: fields, beds of bars */
+ --rule:#2c3844;    /* dividers */
  --amber:#ffb347;   /* your instruments, and the one thing to press */
+ --hot:#fff3d8;     /* the tip of a tracer */
+ --ember:#ff6a3d;   /* its tail */
  --paper:#ece7da;   /* reading text */
- --dim:#929aa3;     /* second-rank text */
+ --dim:#939ba5;     /* second-rank text */
  --red:#ff5a44;     /* hostile, damage, failure */
  --green:#93e28c;   /* ours, done */
- --f:'Barlow Condensed','Arial Narrow',sans-serif;--gut:28px}
+ --trace:linear-gradient(90deg,transparent,var(--ember) 30%,var(--amber) 72%,var(--hot));
+ --f:'Barlow Condensed','Arial Narrow',sans-serif;--gut:28px;--row:48px;--fast:90ms;--move:200ms;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:#07090c;color:var(--paper);font:600 19px/1.3 var(--f);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;letter-spacing:.01em}
-#game{position:fixed;inset:0}#cv{display:block;width:100%;height:100%;outline:none;cursor:crosshair}
-#hud{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#hurt{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,60,40,0) 52%,rgba(255,50,30,.55) 100%)}
-#fade{position:fixed;inset:0;pointer-events:none;background:#07090c;opacity:1;transition:opacity .5s}
-#ui{position:fixed;inset:0;pointer-events:none}
+/* the play window, and the dark mat round it when it does not fill the browser */
+#box{position:fixed;left:var(--bx,0);top:var(--by,0);width:var(--bw,100%);height:var(--bh,100%);overflow:hidden;background:#07090c;container:box/size}
+html.boxed body{background:radial-gradient(ellipse at 50% 42%,#141b23,#090c10 62%,#050608)}
+html.boxed #box{outline:1px solid var(--rule);box-shadow:0 0 0 5px #07090c,0 0 0 6px #1b242d,0 28px 70px rgba(0,0,0,.6)}
+#mat{position:fixed;left:var(--bx,0);top:calc(var(--by,0px) + var(--bh,100%) + 16px);width:var(--bw,100%);display:none;align-items:center;justify-content:space-between;gap:16px;color:var(--dim);font-size:16px;letter-spacing:.03em;line-height:1.2}#matfill{flex:none}
+html.boxed #mat{display:flex}body[data-mode="play"] #mat{visibility:hidden}
+#matfill{color:var(--paper);border:1px solid var(--rule);padding:5px 14px 4px;min-height:32px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;transition:border-color var(--fast),color var(--fast)}#matfill:hover{border-color:var(--amber);color:var(--amber)}
+#game{position:absolute;inset:0}#cv{display:block;width:100%;height:100%;outline:none;cursor:crosshair}
+#hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,60,40,0) 52%,rgba(255,50,30,.55) 100%)}
+#fade{position:absolute;inset:0;pointer-events:none;background:#07090c;opacity:1;transition:opacity .5s}
+#ui{position:absolute;inset:0;pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
 button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
-/* a sheet clipped to the left edge, like a board on a briefing-room wall */
-.sheet{pointer-events:auto;position:absolute;left:0;top:0;bottom:0;width:min(470px,94vw);background:rgba(17,22,28,.94);border-right:1px solid var(--rule);display:flex;flex-direction:column;padding-left:env(safe-area-inset-left)}
-.sheet .body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:max(22px,env(safe-area-inset-top)) 0 18px;display:flex;flex-direction:column}
-.sheet .mark{font:700 15px/1 var(--f);letter-spacing:.34em;color:var(--amber);padding:0 var(--gut);margin-bottom:18px}
-.sheet h1{font:700 clamp(34px,6vmin,52px)/.95 var(--f);margin:0 var(--gut) 6px;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+/* a sheet clipped to the left edge, with a tracer along its top */
+.sheet{pointer-events:auto;position:absolute;left:0;top:0;bottom:0;width:min(470px,94cqw);background:linear-gradient(180deg,rgba(14,19,25,.97),rgba(14,19,25,.92));border-right:1px solid var(--rule);display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);animation:sheet var(--move) var(--ease)}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--trace);transform-origin:0 50%;animation:shot .5s var(--ease)}
+@keyframes sheet{from{opacity:.4;transform:translateX(-10px)}}@keyframes shot{from{transform:scaleX(0)}}
+.sheet .body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:max(24px,env(safe-area-inset-top)) 0 18px;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.sheet .mark{font:700 15px/1 var(--f);letter-spacing:.34em;color:var(--amber);padding:0 var(--gut);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.sheet .mark::before{content:"";width:22px;height:3px;background:var(--trace);flex:none}
+.sheet h1{font:700 clamp(34px,6cqmin,52px)/.95 var(--f);margin:0 var(--gut) 6px;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance;color:#fff}
 .sheet .sub{color:var(--dim);margin:0 var(--gut) 18px}
 .sheet p{margin:0 var(--gut) 14px;font-weight:600;line-height:1.38;color:var(--paper)}
-.sheet .note{color:var(--dim);font-size:17px;margin-top:12px}
+.sheet .note{color:var(--dim);font-size:17px;margin-top:12px}.sheet .note b{color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
 .menu{display:grid;margin-top:4px}.menu.pin{flex:none;margin:0;padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
-.menu button{position:relative;min-height:48px;padding:9px var(--gut) 8px calc(var(--gut) + 14px);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:22px;border-top:1px solid transparent}
-.menu button.sel{background:var(--slate2);color:#fff}.menu button.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--amber)}
+.menu button{position:relative;min-height:var(--row);padding:9px var(--gut) 8px calc(var(--gut) + 14px);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:22px;border-top:1px solid transparent;transition:background var(--fast),color var(--fast)}
+/* the tracer: it arrives at the row you are on and points at its name */
+.menu button::before{content:"";position:absolute;left:0;top:50%;width:calc(var(--gut) + 5px);height:3px;margin-top:-2px;background:var(--trace);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--move) var(--ease)}
+.menu button.sel{background:linear-gradient(90deg,rgba(255,179,71,.17),rgba(255,179,71,.05) 62%,rgba(255,179,71,0));color:#fff}.menu button.sel::before{transform:none}
+.menu button:active{background:rgba(255,179,71,.26)}
 .menu button.gap{margin-top:12px;border-top-color:var(--rule)}
-.menu button.off{color:#5d6670}
-.menu button.go{color:var(--amber);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.05em}
-.menu .t small{display:block;font-size:16px;color:var(--dim);font-weight:600;letter-spacing:.02em}
-.menu .n{font:700 30px/1 var(--f);color:var(--amber);min-width:34px;font-variant-numeric:tabular-nums}.menu button.off .n{color:#5d6670}.menu .t{flex:1}
+.menu button.off{color:#56606a;cursor:default}.menu button.off::before{display:none}
+.menu button.go{color:var(--amber);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.05em}.menu button.go.sel{color:var(--hot)}
+.menu .t small{display:block;font-size:16px;color:var(--dim);font-weight:600;letter-spacing:.02em;text-transform:none}
+.menu .n{font:700 30px/1 var(--f);color:var(--amber);min-width:34px;font-variant-numeric:tabular-nums}.menu button.off .n{color:#56606a}.menu .t{flex:1}
 .v{display:flex;align-items:center;gap:8px;color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ar{width:44px;height:44px;margin:-9px -10px;display:grid;place-items:center}.ar::before{content:"";border:7px solid transparent}.ar.l::before{border-right-color:var(--amber);border-left-width:0}.ar.r::before{border-left-color:var(--amber);border-right-width:0}
-.seg{display:flex;gap:3px}.seg i{width:9px;height:20px;background:#3a4652}.seg i.on{background:var(--amber)}
-.sw{width:44px;height:22px;border:1px solid var(--dim);position:relative}.sw b{position:absolute;top:2px;left:2px;width:18px;height:16px;background:var(--dim);transition:left .1s}.sw.on{border-color:var(--amber)}.sw.on b{left:22px;background:var(--amber)}
+.ar{width:44px;height:44px;margin:-9px -12px;display:grid;place-items:center}.ar::before{content:"";width:9px;height:9px;border:solid var(--amber);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}.ar.r::before{transform:rotate(-135deg)}.ar:hover::before{border-color:var(--hot)}
+/* volume and aim speed: a belt of ten rounds */
+.seg{display:flex;gap:3px}.seg i{width:9px;height:21px;background:#33404c;clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}.seg i.on{background:linear-gradient(180deg,var(--hot),var(--amber) 38%)}
+.sw{width:46px;height:22px;border:1px solid var(--dim);position:relative}.sw b{position:absolute;top:2px;left:2px;width:19px;height:16px;background:var(--dim);transition:left var(--fast)}.sw.on{border-color:var(--amber)}.sw.on b{left:23px;background:var(--amber)}
+.sw::before{content:"Off";position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);color:var(--dim);font-size:18px}.sw.on::before{content:"On";color:var(--amber)}
 dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:4px var(--gut) 16px;font-size:20px}dt{color:var(--dim);display:flex;gap:8px;align-items:baseline}dt::after{content:"";flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-4px)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}dd.big{color:var(--amber);font-size:26px;font-weight:700}
 table{border-collapse:collapse;margin:2px var(--gut) 10px;width:calc(100% - var(--gut)*2);font-size:18px}td{padding:6px 0 5px;border-top:1px solid var(--rule);vertical-align:top}td:first-child{color:var(--dim);width:44%;padding-right:10px}tr.hd td{border:0;color:var(--amber);padding-top:14px;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
-.tag{display:inline-block;font:700 15px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);background:var(--amber);padding:5px 8px 4px;margin:0 var(--gut) 12px;align-self:flex-start}
+.tag{display:inline-block;font:700 15px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);background:var(--amber);padding:5px 9px 4px 8px;margin:0 var(--gut) 12px;align-self:flex-start;clip-path:polygon(0 0,100% 0,100% 100%,7px 100%,0 calc(100% - 7px))}
 .tag.red{background:var(--red)}.tag.green{background:var(--green)}
-#title{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));text-align:right;font:700 clamp(44px,9vmin,104px)/.82 var(--f);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.5)}
-#title span{display:block;font-size:.2em;letter-spacing:.42em;color:var(--amber);margin-bottom:.7em}
+.wvmap{border:1px solid var(--rule)}
+/* the name on the title screen: two words with a tracer between them */
+#title{position:absolute;right:max(30px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));text-align:right;font:700 clamp(44px,9cqmin,104px)/.84 var(--f);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.7),0 0 3px rgba(0,0,0,.55)}
+#title span{display:inline-block;font-size:.2em;line-height:1;letter-spacing:.42em;color:var(--amber);background:rgba(14,19,25,.84);padding:.5em .3em .38em .72em;margin-bottom:.8em;text-shadow:none}
+#title i{display:block;height:max(3px,.05em);margin:.09em 0 .13em -1.1em;background:var(--trace);transform-origin:0 50%;animation:shot .8s .15s var(--ease) backwards}
 /* thumbs */
-#touch{position:fixed;inset:0;pointer-events:none;display:none}.touch #touch.on{display:block}
+#touch{position:absolute;inset:0;pointer-events:none;display:none}.touch #touch.on{display:block}
 #tl,#tr2{pointer-events:auto;position:absolute;bottom:max(18px,env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,179,71,.6);background:rgba(17,22,28,.28);touch-action:none}
 #tl{left:max(18px,env(safe-area-inset-left))}#tr2{right:max(18px,env(safe-area-inset-right))}
 #tl i,#tr2 i{position:absolute;left:47px;top:47px;width:54px;height:54px;border-radius:50%;background:rgba(255,179,71,.75)}
@@ -69,18 +129,37 @@ table{border-collapse:collapse;margin:2px var(--gut) 10px;width:calc(100% - var(
 #tu{left:calc(max(18px,env(safe-area-inset-left)) + 164px);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 74px)}#td{left:calc(max(18px,env(safe-area-inset-left)) + 164px);bottom:max(24px,env(safe-area-inset-bottom))}
 #tu,#td{display:none}body.heli #tu,body.heli #td{display:block}
 #tp{left:50%;top:max(10px,env(safe-area-inset-top));margin-left:-28px;min-width:56px;height:46px}#tp::before{content:"";display:inline-block;width:6px;height:16px;border-left:5px solid var(--amber);border-right:5px solid var(--amber);vertical-align:middle}
-#boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#07090c;color:var(--amber);font:700 20px var(--f);letter-spacing:.34em;padding:24px}
-@media(max-height:520px){:root{--gut:20px}.sheet{width:min(400px,60vw)}.sheet .body{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}.sheet h1{font-size:30px}.menu button{min-height:44px;padding-top:6px;padding-bottom:5px;font-size:19px}.sheet .mark{margin-bottom:10px}#tl,#tr2{width:128px;height:128px}#tl i,#tr2 i{left:37px;top:37px}#title{display:none}}
-@media(orientation:portrait){#tl,#tr2{width:124px;height:124px;bottom:max(14px,env(safe-area-inset-bottom))}#tl i,#tr2 i{left:35px;top:35px}#tf{right:max(18px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 154px);width:84px;height:84px}#ta{right:calc(max(18px,env(safe-area-inset-right)) + 96px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 164px)}#tu{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 232px)}#td{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px)}#tp{left:auto;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 92px);margin:0}.sheet{top:auto;right:0;width:auto;max-height:82vh;border-right:0;border-top:1px solid var(--rule)}.sheet .body{padding-top:20px;padding-bottom:max(16px,env(safe-area-inset-bottom))}#title{top:max(26px,env(safe-area-inset-top));bottom:auto;left:24px;right:auto;text-align:left}}
-@media(prefers-reduced-motion:reduce){.sw b,#fade{transition:none}}
+/* while the game starts: its name, a belt of twelve rounds that fills as the work gets done, and one line saying what the work is */
+#boot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;background:#07090c;color:var(--dim);font:600 17px var(--f);letter-spacing:.2em;text-transform:uppercase;padding:24px}
+#boot b{font:700 clamp(30px,7cqmin,56px)/1 var(--f);letter-spacing:.1em;color:#fff}
+#belt{display:flex;gap:5px}#belt i{width:9px;height:24px;background:#27323d;clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%);transition:background .25s}
+#belt i.on{background:linear-gradient(180deg,var(--hot),var(--amber) 38%)}
+#bsay{min-height:1.3em}
+#boot.fail{letter-spacing:.02em;text-transform:none;font-size:20px;color:var(--paper);max-width:none}#boot.fail p{margin:0;max-width:30em}#boot.fail .note{color:var(--dim);font-size:16px}
+#boot.fail button{border:1px solid var(--amber);color:var(--amber);padding:9px 26px 8px;min-height:44px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+/* the menu is already up and the picture is still warming: the belt steps aside, keeps counting, and shows it is alive */
+.warm #boot{place-content:center end;justify-items:end;text-align:right;padding-right:max(30px,env(safe-area-inset-right))}.warm #boot b{display:none}
+.warm #belt i.on{animation:round 1.1s calc(var(--i)*70ms) infinite}@keyframes round{0%,100%{opacity:1}50%{opacity:.35}}
+/* a small window, or a phone on its side: everything a size down, and only the row you are on shows its second line */
+@container box (max-height:520px){.sheet{--gut:20px;--row:32px;width:min(400px,60cqw);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}.sheet .body{flex:none;overflow:visible;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:10px}.menu.pin{border-top:0;padding-bottom:10px}.sheet.home h1,.sheet.home .sub{display:none}.sheet h1{font-size:28px}.sheet .sub{margin-bottom:10px;font-size:17px}.sheet p{font-size:17px;margin-bottom:8px}.sheet .note{font-size:15px;margin-top:8px}
+ .menu button{padding-top:3px;padding-bottom:2px;font-size:19px}.menu button.go{font-size:20px}.menu button.gap{margin-top:6px}.menu .n{font-size:22px;min-width:26px}.menu .t small{font-size:15px;display:none}.menu button.sel .t small,.menu.pin .t small{display:block}
+ .sheet .mark{margin-bottom:10px;font-size:13px}.seg i{height:17px;width:8px}table{font-size:16px}td{padding:3px 0 2px}dl{font-size:17px;gap:3px 12px;margin-bottom:8px}dd.big{font-size:21px}.tag{font-size:13px;margin-bottom:8px}
+ #tl,#tr2{width:128px;height:128px}#tl i,#tr2 i{left:37px;top:37px}#title{display:none}#boot{gap:12px}}
+@media(pointer:coarse){.sheet{--row:44px}}
+@container box (orientation:portrait){#tl,#tr2{width:124px;height:124px;bottom:max(14px,env(safe-area-inset-bottom))}#tl i,#tr2 i{left:35px;top:35px}#tf{right:max(18px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 154px);width:84px;height:84px}#ta{right:calc(max(18px,env(safe-area-inset-right)) + 96px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 164px)}#tu{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 232px)}#td{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px)}#tp{left:auto;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 92px);margin:0}.sheet{top:auto;right:0;width:auto;max-height:82cqh;border-right:0;border-top:1px solid var(--rule)}.sheet .body{padding-top:20px;padding-bottom:max(16px,env(safe-area-inset-bottom))}#title{top:max(26px,env(safe-area-inset-top));bottom:auto;left:24px;right:auto;text-align:left}#title i{margin-left:0;margin-right:-1.1em}.warm #boot{place-content:start center;justify-items:center;text-align:center;padding:max(90px,18cqh) 24px 0}}
+@media(prefers-reduced-motion:reduce){.sw b,#fade,.menu button,.menu button::before{transition:none}.sheet,.sheet::before,#title i,.warm #belt i.on{animation:none}}
 </style>
 </head>
 <body>
+<div id="mat"><span id="matsay"></span><button id="matfill">Fill the window</button></div>
+<div id="box">
 <div id="game"><canvas id="cv" tabindex="0" aria-label="Ember Sky, a playable 3D combat game"></canvas></div>
 <canvas id="hud"></canvas>
 <div id="hurt"></div>
 <div id="fade"></div>
+<div id="boot" role="status"><b>Ember Sky</b><div id="belt"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div><span id="bsay">Standing by</span></div>
 <div id="ui"></div>
 <div id="touch"><div id="tl"><i></i></div><div id="tr2"><i></i></div><button class="tb" id="tf">FIRE</button><button class="tb" id="ta">ALT</button><button class="tb" id="tu">UP</button><button class="tb" id="td">DOWN</button><button class="tb" id="tp" aria-label="Pause"></button></div>
-<div id="boot">STANDING BY</div>
+</div>
+<!--@truelight-->
 <script>

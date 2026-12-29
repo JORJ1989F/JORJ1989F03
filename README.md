@@ -13,7 +13,7 @@ This repo holds 22 games and apps, about 910 MB in all.
 | ! platformer: 62 styles | `games/platformer-62/` |  |
 | Amberdeep | `games/amberdeep/` |  |
 | ClayStudioMax | `games/claystudio-max/` |  |
-| Ember Sky | `games/ember-sky/` |  |
+| Ember Sky | `games/ember-sky/` | `REMASTER.md` |
 | Farm | `games/farm/` |  |
 | Harbor Battery | `games/harbor-battery/` |  |
 | Icebreaker Drift | `games/icebreaker-drift/` |  |

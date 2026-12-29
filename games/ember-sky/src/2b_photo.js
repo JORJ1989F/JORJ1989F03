@@ -2,16 +2,29 @@
 // Layer numbers. Each has colour + height, and normal + roughness. All are CC0 scans; names are in LICENSES.txt.
 const PH={sand:0,dirt:1,turf:2,leafy:3,rock:4,scree:5,snow:6,gravel:7,concrete:8,plaster:9,asphalt:10,rust:11,bark:12};
 Object.assign(U,{uPC:{value:null},uPN:{value:null},uPM:{value:Object.keys(PH).map(k=>v3(...PHOTO[k].m))},uLy:{value:new THREE.Vector4(0,2,4,7)},uTint:{value:v3(1,1,1)},uFir:{value:null},uLeaf:{value:null},uFine:{value:null},uGr:{value:null}});
+// The pictures come from photo.bin. A worker that the page starts before anything else (see the top of the page) fetches and unpacks them on
+// another processor core while the ground is being built here. If the worker cannot run, the same work is done on the page, as it used to be.
 const Photo={ready:false,
- async load(){const N=Gfx.big?1024:512,ks=Object.keys(PH),n=ks.length,C=new Uint8Array(N*N*4*n),D=new Uint8Array(N*N*4*n),cv=document.createElement('canvas');cv.width=cv.height=N;const cx=cv.getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high';
-  const img0=b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/webp;base64,'+b}),img=b=>self.createImageBitmap?createImageBitmap(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/webp'})).catch(()=>img0(b)):img0(b),jobs=ks.map(k=>Promise.all([img(PHOTO[k].c),img(PHOTO[k].n)]));
-  const px=(i,sx,sw)=>{cx.clearRect(0,0,N,N);cx.drawImage(i,sx,0,sw,i.height,0,0,N,N);return cx.getImageData(0,0,N,N).data};
-  for(let l=0;l<n;l++){const q=PHOTO[ks[l]],[a,b]=await jobs[l],o=l*N*N*4,w=b.width/3;let d=px(a,0,a.width);let mx=0,mn=255;for(let i=0;i<N*N*4;i+=64){const L=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(L>mx)mx=L;if(L<mn)mn=L}const k=255/max(1,mx-mn);for(let i=0;i<N*N*4;i+=4){C[o+i]=d[i];C[o+i+1]=d[i+1];C[o+i+2]=d[i+2];C[o+i+3]=(d[i]*.3+d[i+1]*.59+d[i+2]*.11-mn)*k}
-   for(let j=0;j<3;j++){d=px(b,j*w,w);for(let i=0;i<N*N*4;i+=4)D[o+i+j]=d[i]}q.c=q.n=null}
+ // the file itself, for when the worker is not there; one more try if the first fails
+ file(){if(window.PHOTO_B64){const b=Uint8Array.from(atob(window.PHOTO_B64),c=>c.charCodeAt(0)).buffer;window.PHOTO_B64=null;return Promise.resolve(b)}
+  const get=o=>fetch('photo.bin',o).then(r=>{if(!r.ok)throw new Error('photo.bin '+r.status);return r.arrayBuffer()}).then(b=>{if(b.byteLength!==PHOTO_SIZE)throw new Error('photo.bin is cut short');return b});return get({}).catch(()=>get({cache:'reload'}))},
+ async load(prog){const N=Gfx.big?1024:512,ks=Object.keys(PH),n=ks.length,C=new Uint8Array(N*N*4*n),D=new Uint8Array(N*N*4*n),SM=[['fir','uFir'],['leaf','uLeaf'],['fine','uFine'],['grass','uGr']];
+  const L=ks.map(k=>({c:PHOTO[k].c,n:PHOTO[k].n})),S=SM.map(([k])=>PHOTO[k].c),put=(l,c,d)=>{C.set(new Uint8Array(c),l*N*N*4);D.set(new Uint8Array(d),l*N*N*4)};let small=null,ok=false;
+  const w=window.PhotoWorker;window.PhotoWorker=null;
+  if(w&&!w.dead){try{await new Promise((yes,no)=>{let got=0,dog=0;const pat=()=>{clearTimeout(dog);dog=setTimeout(()=>no(new Error('no answer')),20000)};pat();
+     w.onmessage=e=>{const m=e.data;pat();if(m.err)no(new Error(m.err));else if(m.small)small=m.small;else if(m.done){clearTimeout(dog);got===n&&small?yes():no(new Error('pictures missing'))}else{put(m.l,m.C,m.D);got++;if(prog)prog(got/n)}};
+     w.onerror=()=>no(new Error('worker stopped'));w.postMessage({N,L,S,size:PHOTO_SIZE})});ok=true}catch(e){console.warn('Ember Sky: reading the pictures on the page instead ('+e.message+')')}}
+  if(w)try{w.terminate()}catch(e){}
+  if(!ok){const buf=await this.file(),u8=new Uint8Array(buf),cv=document.createElement('canvas');cv.width=cv.height=N;const cx=cv.getContext('2d',{willReadFrequently:true});cx.imageSmoothingQuality='high';
+   const bm=q=>{const bl=new Blob([u8.subarray(q[0],q[0]+q[1])],{type:'image/webp'});return self.createImageBitmap?createImageBitmap(bl).catch(()=>this.img(bl)):this.img(bl)};
+   for(let l=0;l<n;l++){const[a,b]=await Promise.all([bm(L[l].c),bm(L[l].n)]),r=PH_LAYER(cx,N,a,b);put(l,r[0].buffer,r[1].buffer);if(a.close){a.close();b.close()}if(prog)prog((l+1)/n)}
+   small=S.map(q=>buf.slice(q[0],q[0]+q[1]))}
   const arr=(d,srgb)=>{const t=new THREE.DataArrayTexture(d,N,N,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=min(Gfx.big?16:4,Gfx.r.capabilities.getMaxAnisotropy());t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null;t.onUpdate=null};return t};
   U.uPC.value=arr(C,true);U.uPN.value=arr(D,false);
-  for(const[k,u]of[['fir','uFir'],['leaf','uLeaf'],['fine','uFine'],['grass','uGr']]){const t=new THREE.Texture(await img0(PHOTO[k].c));t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.premultiplyAlpha=false;t.needsUpdate=true;U[u].value=t}
-  this.ready=true}};
+  const pics=await Promise.all(small.map(b=>this.img(new Blob([b],{type:'image/webp'}))));
+  SM.forEach(([k,u],i)=>{const t=new THREE.Texture(pics[i]);t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.premultiplyAlpha=false;t.needsUpdate=true;U[u].value=t});
+  this.ready=true},
+ img(bl){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(bl),end=f=>{setTimeout(()=>URL.revokeObjectURL(u),30000);f()};i.onload=()=>end(()=>ok(i));i.onerror=()=>end(()=>no(new Error('a picture could not be read')));i.src=u})}};
 // ---------- trees and plants: photographed bark on real limbs, photographed twigs as leaves ----------
 class Plant{constructor(seed){this.p=[];this.n=[];this.c=[];this.u=[];this.r=rng(seed)}
  // k: 0 bark, 1 fir twig, 2 broad leaves, 3 fine leaves, 4 grass

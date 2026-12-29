@@ -17,7 +17,7 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 | ! platformer: 62 styles | 0.4 s | 0.4 s | 5 |
 | Amberdeep | 2.8 s | 2.6 s | 12 |
 | Clay Studio | 3.0 s | 1.7 s | 5 |
-| Ember Sky | 5.8 s | 5.1 s | 14 |
+| Ember Sky | 5.8 s | 5.1 s, and see its section | 22 |
 | Farm | 1.6 s | 1.2 s | 9 |
 | Harbor Battery | 5.8 s | 5.6 s | 12 |
 | Icebreaker Drift | 5.0 s | 4.3 s | 13 |
@@ -84,10 +84,23 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 8. The lighting script starts building its five picture shaders as soon as the canvas exists, not on the first frame.
 9. The lighting script’s safety check on the first six surfaces is remembered, so only the first visit waits for it.
 10. The lighting script no longer reads the view size back from the graphics card. That made every single frame wait.
-11. 1 picture, model and data file start downloading at once, behind the code, instead of waiting for the game to ask.
+11. 1 picture, model and data file start downloading at once, behind the code, instead of waiting for the game to ask. (Taken out again on December 29: the picture belongs to the lighting script, which is off until the player turns it on, so it was 190 kB nobody used.)
 12. What it downloads is kept on the computer, so later visits do not ask the site for each file again. A new publish clears it.
 13. Distances are worked out with a routine about five times faster than the browser’s own Math.hypot, from the first line of the page.
 14. Pointing at Play in the library starts its downloads before you click.
+
+Added on December 29, 2026 (version 1.2). The full account, with what was tested, is in `games/ember-sky/REMASTER.md`.
+
+15. It starts in a window a third of the screen, drawn at that window's share of 4K (1280 by 720), with effects off. Before, it drew 3456 by 1944 to fill a canvas of 1193 by 671.
+16. The map data for Real places (3.5 MB) is fetched when that mode is opened, and quietly once the game is up, not before the first screen.
+17. The ground photos are a plain file, `photo.bin`, not text inside a script. A worker started at the top of the page fetches and unpacks them on another processor core while the ground is built.
+18. The menu comes up and answers before the first picture is drawn. Shaders are built side by side behind it.
+19. A computer that takes longer than 0.42 s for every frame now has its detail lowered. Those frames used to be ignored as hitches.
+20. Shapes for building shade, searchlights, rotor blur and Orbs are shared. Each one used to be made again and never released: 1,167 held after 24 missions, 429 now.
+21. The music timer rests while Music is turned right down.
+22. The three.js patch that lets go of a scene when shader building fails was missing from this game's copy, and is back.
+
+Timed again on December 29 with one stopwatch for both (fresh browser, 1920 by 1080 screen, no graphics card): menu up in 2.5 to 2.9 s where it was 3.2 to 3.3 s; 5.2 MB downloaded before the menu where it was 8.8 MB; longest freeze in the first minute about 5 s where it was 21 to 23 s; one frame after a minute takes 0.5 s where it took 18.5 s.
 
 ## Farm
 `games/farm/`
