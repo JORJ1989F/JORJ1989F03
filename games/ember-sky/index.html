@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="../shared/screen.js" data-game="ember-sky" data-box="own"></script>
 <meta charset="utf-8"><script src="../shared/gamekit.js" data-game="ember-sky"></script>
 <script>/* The play window, and an early start on the pictures. Produced by Jack Orville Rose Jr
-   Game, title and every menu live inside one box. It starts at two fifths of the screen, set to 4K, with the effects off. Options, Picture changes it.
+   Game, title and every menu live inside one box. It starts at half of the screen, set to 4K, with the effects off. Options, Picture changes it.
    On a phone or tablet the box always fills the screen. The sizes are kept in --bx, --by, --bw and --bh, and the page measures everything from the box. */
 (function(){var o={};try{var s=JSON.parse(localStorage.getItem('ember-sky-1'));if(s&&typeof s==='object'&&s.opt&&typeof s.opt==='object')o=s.opt}catch(e){}
 var coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
 /* effects off also switches off the library's stand-out outlines (pop.js reads this as it loads) */
 if(!((o.d===2||o.d===3)&&o.fx))window.PopLook={on:0};
-var F={third:1/3,mid:2/5,half:1/2,two:2/3,full:1},R=document.documentElement;
+var F={third:1/3,mid:.5,half:.6,two:2/3,full:1},R=document.documentElement;
 var B=window.Box={coarse:coarse,x:0,y:0,w:innerWidth,h:innerHeight,fills:true,mode:coarse?'full':o.d===3&&F[o.win]?o.win:o.d===2&&F[o.win]&&o.win!=='third'?o.win:'mid',pick:null,
  apply:function(){var W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),f=F[B.mode]||1,fs=document.fullscreenElement||document.webkitFullscreenElement;
   if(coarse||fs||f>=1){B.x=B.y=0;B.w=W;B.h=H}
@@ -38,7 +38,7 @@ function PH_LAYER(cx,N,a,b){var px=function(i,sx,sw){cx.clearRect(0,0,N,N);cx.dr
     return step(0)}).catch(function(x){postMessage({err:String(x&&x.message||x)})})}};
  try{var src='var U='+JSON.stringify(new URL('photo.bin',location.href).href)+';var PH_LAYER='+PH_LAYER.toString()+';('+work.toString()+')()',url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(url);
   w.onerror=function(){w.dead=1};window.PhotoWorker=w;setTimeout(function(){URL.revokeObjectURL(url)},15000)}catch(e){}})();</script>
-<script src="../shared/stamp.js" data-updated="2026-12-29 13:16 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2026-12-29 17:33 ET" defer></script>
 <script src="../shared/rumble.js" data-map='{"cannon":"boom","bigboom":"boom","crumble":"heavy","ping":"","ouch":"hurt"}'></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
@@ -2182,7 +2182,7 @@ const CTL={turret:{key:[['Aim','Arrow keys, W A S D or mouse'],['Fire','Space or
  jet:{key:[['Steer','Arrow keys or mouse'],['Throttle','W, S'],['Guns','Space or left button'],['Missiles','Shift or right button']],pad:[['Steer','Right stick'],['Throttle','Left stick'],['Guns','RT or A'],['Missiles','LT or B']],touch:[['Steer','AIM pad'],['Throttle','MOVE pad'],['Guns','FIRE'],['Missiles','ALT']]}};
 const ctlTable=(mode,all,V)=>{const t=el('table'),d=DEV(),rows=all?['key','pad','touch'].flatMap(k=>[[{key:'Keyboard and mouse',pad:'Controller',touch:'Touch'}[k]],...CTL[mode][k]]):CTL[mode][d].map(r=>V&&V.base?[{Fire:V.w1,Rockets:'Second weapon',Missiles:'Second weapon','Heavy shell':'Second weapon'}[r[0]]||r[0],r[1]]:r);t.innerHTML=rows.map(r=>r[1]?`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`:`<tr class="hd"><td colspan="2">${r[0]}</td></tr>`).join('');return t};
 const fmtT=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0');
-const WIN={third:'One third',mid:'Two fifths',half:'Half',two:'Two thirds',full:'Full'},DET=['Auto','720p','1080p','1440p','4K','5K'];
+const WIN={third:'One third',mid:'Half',half:'Three fifths',two:'Two thirds',full:'Full'},DET=['Auto','720p','1080p','1440p','4K','5K'];
 const UI={
  title(){if(G.gd){Gfx.scene.remove(G.gd.g);G.gd=null}G.mode='title';G.alien=false;document.body.classList.remove('heli');$('touch').classList.remove('on');const run=SV.run&&SV.run.ti<3?SV.run:null,T=run&&THEATRES[run.ti];const m=menu({cls:'home',h:'Hold the line',sub:'One hundred and eighty-two missions.',items:[...(run?[{t:'Continue',sub:`${T.name}, phase ${run.pi+1}: ${T.phases[run.pi].name}`,go:1,f:()=>{G.score=run.score||0;fadeTo(()=>startPhase(run.ti,run.pi))}}]:[]),{t:run?'Choose a theatre':'Start the campaign',go:!run,f:()=>run?UI.theatres():(G.score=0,fadeTo(()=>startPhase(0,0)))},...(run?[]:[{t:'Choose a theatre',f:()=>UI.theatres()}]),{t:'Real places',sub:(k=>k?`${k} of 140 missions done`:'140 missions in West Virginia, Hawaiʻi and Greenland')(Object.keys(SV.wv||{}).length),f:()=>UI.wv()},{t:'Play as the aliens',sub:SV.al?`${SV.al[0]} of 12 missions done`:'12 missions from the other side',f:()=>UI.aliens()},{t:'Hostile craft',gap:1,sub:'What is up there, and how to beat it',f:()=>UI.guide()},{t:'Sightings',sub:(k=>k?`${k} of 15 seen, far off`:'Things in the distance nobody can explain')(Object.keys(SV.uap||{}).length),f:()=>UI.sights()},{t:'Options',f:()=>UI.options(()=>UI.title())},{t:'How to play',f:()=>UI.how(()=>UI.title())},...libItem()],note:(SV_NOTE?SV_NOTE+'<br>':'')+(SAVE_OK?'':'This browser is not letting the game save, so progress will be lost when the page is closed.<br>')+'Produced by Jack Orville Rose Jr'});
   const t=el('div','','<span>'+THEATRES[G.TI].name+'</span>Ember<i></i>Sky');t.id='title';UIr().append(t)},
