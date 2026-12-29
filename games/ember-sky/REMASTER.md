@@ -1,8 +1,19 @@
-# Ember Sky 1.2: steadier, quicker to start, and a facelift
+# Ember Sky 1.2 and 1.3: steadier, quicker to start, and a facelift
 
 Produced by Jack Orville Rose Jr
 
 December 29, 2026. No mission, machine, shortcut or saved game was removed.
+
+## 1.3, the same afternoon: a bigger window at the same speed
+
+- The game now starts in a window **two fifths** of the screen (768 by 432 on a 1920 by 1080 screen, where one third was 640 by 360). One third is still in the list.
+- **Quick window** is new in Options, Picture, and is on. A window that does not fill the browser never draws more than 1280 by 720 dots, which is what the one-third window drew at 4K. So two fifths, half and two thirds all cost the same as one third did. Full, and full screen, are not held back.
+- The limit is taken before "Hold the frame rate" takes its share, so a slow computer also draws the same in a big window as in a small one.
+- On a 1920 by 1080 screen the two-fifths window is still drawn with more dots than it shows (1.67 times each way), and two thirds is drawn dot for dot. On a screen of 2560 by 1440 or more, the two-thirds window shows more dots than 1280 by 720, so the picture is softer there; turn Quick window off if the computer can keep up.
+- A browser still on the one-third start from 1.2 is moved to two fifths once. A window the player picked is left alone.
+- Timed the same way as below: menu up in 2.5 s, one frame after a minute 0.49 s at 538 by 302, the same as the one-third window.
+
+Everything from here down describes 1.2, where the window started at one third.
 
 ## The play window
 

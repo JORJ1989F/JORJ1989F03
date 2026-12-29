@@ -51,6 +51,10 @@ const Gfx={q:1,lv:0,w:0,h:0,W:0,H:0,
   // A named size (720p to 5K) is the sharpness of a whole screen of that size. A window that covers part of the screen gets its share of the dots,
   // so 4K in a window a third of the screen is 1280 by 720: as sharp as 4K, for a ninth of the work. "Hold the frame rate" may draw fewer when it runs slowly.
   if(o)d=[0,720,1080,1440,2160,2880][o]/max(1,b.height,screen.height||0)*(OPT().dyn?this.q:1);
+  // Quick window: a window that does not fill the browser is drawn with 1280 by 720 dots at most, whatever its size.
+  // That is what the first, one-third window drew at 4K, so a bigger window is no slower. Full, and full screen, are not held back.
+  // The limit is applied before "Hold the frame rate" takes its share, so a slow computer also draws the same in a big window as in a small one.
+  if(OPT().quick&&window.Box&&!Box.fills)d=min(d,Math.sqrt(921600/ar)*(o&&!OPT().dyn?1:this.q));
   // never more than the graphics card can hold, which used to be possible at 5K
   d=min(d,(this.max||4096)/max(1,b.width,b.height),Math.sqrt((this.big?16.6e6:4.6e6)/ar));const W=max(2,round(b.width*nat)),H=max(2,round(b.height*nat)),w=max(2,round(b.width*d)),h=max(2,round(b.height*d));if(w===this.w&&h===this.h&&W===this.W&&H===this.H)return;this.w=w;this.h=h;this.W=W;this.H=H;this.r.setPixelRatio(1);this.r.setSize(W,H,false);this.comp.setPixelRatio(1);this.comp.setSize(w,h);for(const q of[this.grade,this.ao,this.aob,this.up])q.uniforms.uPx.value.set(1/w,1/h);this.up.uniforms.uOut.value.set(W,H);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();if(this.onsize)this.onsize()},
  // slower machines: the costly extras go first (soft contact shade, thick clouds), then some pixels, then bloom, then shadows

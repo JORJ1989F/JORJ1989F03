@@ -19,23 +19,27 @@ const SAVE_KEY='ember-sky-1';
 // inside the Game library page (opened with ?library) the game offers its own way back
 const LIB=/[?&]library\b/.test(location.search)&&parent!==window,libSay=m=>{try{parent.postMessage(m,location.origin)}catch(e){}},libItem=()=>LIB?[{t:'Back to library',f:()=>{save();libSay({type:'library:exit'})}}]:[];
 if(LIB)libSay({type:'library:back',show:false});
-// A new player starts in a window a third of the screen, set to 4K, with the effects off: the sharpest picture for the least work.
-// A phone or tablet starts filling the screen at Auto. opt.d says these starting settings have been given once; after that the player's own choices stay.
-const COARSE=!!(window.Box&&Box.coarse),OPT0=()=>({mus:6,sfx:8,sens:5,invert:false,diff:1,detail:COARSE?0:4,shake:true,fx:0,win:COARSE?'full':'third',dyn:true,d:2});
+// A new player starts in a window two fifths of the screen, set to 4K, with the effects off, and "Quick window" on: a window that does not fill
+// the browser is drawn with 1280 by 720 dots at most, so a bigger window costs no more than a small one.
+// A phone or tablet starts filling the screen at Auto. opt.d says which starting settings have been given (2: version 1.2, 3: version 1.3);
+// each is given once, and after that the player's own choices stay.
+const COARSE=!!(window.Box&&Box.coarse),OPT0=()=>({mus:6,sfx:8,sens:5,invert:false,diff:1,detail:COARSE?0:4,shake:true,fx:0,win:COARSE?'full':'mid',dyn:true,quick:true,d:3});
 let SV={v:1,at:{},best:{},opt:OPT0()},SV_NOTE='',SAVE_OK=true;
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),whole=(v,a,b,d)=>Number.isFinite(+v)&&v!==null&&v!==''&&typeof v!=='boolean'?clamp(round(+v),a,b):d;
 // Whatever was read from storage is put right here, so one wrong value can never stop the game from starting.
 function tidy(){const o=isObj(SV.opt)?SV.opt:(SV.opt={}),d=OPT0();
- if(o.d!==2){o.d=2;o.detail=d.detail;o.fx=0;o.win=d.win;if(typeof o.dyn!=='boolean')o.dyn=true}
+ if(o.d!==2&&o.d!==3){o.d=2;o.detail=d.detail;o.fx=0;o.win=COARSE?'full':'third';if(typeof o.dyn!=='boolean')o.dyn=true}
+ // 1.3: the starting window grows from a third to two fifths. Only a window still on the old start is moved; one the player picked is left.
+ if(o.d!==3){o.d=3;if(o.win==='third')o.win=d.win;o.quick=true}
  for(const[k,a,b]of[['mus',0,10],['sfx',0,10],['sens',1,10],['diff',0,2],['detail',0,5],['fx',0,1]])o[k]=whole(o[k],a,b,d[k]);
- for(const k of['invert','shake','dyn'])o[k]=typeof o[k]==='boolean'?o[k]:d[k];if(!['third','half','two','full'].includes(o.win))o.win=d.win;
+ for(const k of['invert','shake','dyn','quick'])o[k]=typeof o[k]==='boolean'?o[k]:d[k];if(!['third','mid','half','two','full'].includes(o.win))o.win=d.win;
  for(const k of['at','best'])if(!isObj(SV[k]))SV[k]={};for(const k in SV.at)SV.at[k]=whole(SV.at[k],0,12,0);for(const k in SV.best)SV.best[k]=whole(SV.best[k],0,1e9,0);
  for(const k of['wv','uap','seen'])if(SV[k]!==undefined&&!isObj(SV[k]))delete SV[k];if(SV.wv)for(const k in SV.wv){const q=SV.wv[k];if(!Array.isArray(q)||!(whole(k,0,139,-1)>=0))delete SV.wv[k];else SV.wv[k]=[whole(q[0],0,3,0),whole(q[1],0,1e9,0)]}
  if(SV.al!==undefined)SV.al=Array.isArray(SV.al)?[whole(SV.al[0],0,12,0)]:undefined;if(SV.al===undefined)delete SV.al;if(SV.wl!==undefined)SV.wl=whole(SV.wl,0,139,0);
  const r=SV.run;SV.run=isObj(r)&&whole(r.ti,0,2,-1)>=0?{ti:whole(r.ti,0,2,0),pi:whole(r.pi,0,9,0),score:whole(r.score,0,1e9,0)}:null;SV.v=1}
 function load(){let raw=null,r=null;try{raw=localStorage.getItem(SAVE_KEY)}catch(e){SAVE_OK=false}
  if(raw){try{r=JSON.parse(raw)}catch(e){r=undefined}
-  if(isObj(r)&&r.v===1){SV={...SV,...r,opt:{...SV.opt,...(isObj(r.opt)?r.opt:{})}};if(!isObj(r.opt)||r.opt.d!==2)SV.opt.d=0}
+  if(isObj(r)&&r.v===1){SV={...SV,...r,opt:{...SV.opt,...(isObj(r.opt)?r.opt:{})}};{const rd=isObj(r.opt)?r.opt.d:0;SV.opt.d=rd===2||rd===3?rd:0;if(rd!==3&&isObj(r.opt)&&typeof r.opt.quick!=='boolean')delete SV.opt.quick}}
   // a save that cannot be read is set aside, not thrown away, and the title screen says so
   else{try{localStorage.setItem(SAVE_KEY+'.bad',raw)}catch(e){}SV_NOTE='The saved game on this computer could not be read, so it has been set aside and a new one started.'}}
  try{tidy()}catch(e){SV={v:1,at:{},best:{},opt:OPT0(),run:null}}if(window.Box&&Box.mode!==SV.opt.win)Box.set(SV.opt.win)}

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><!--@kit-->
 <script>/* The play window, and an early start on the pictures. Produced by Jack Orville Rose Jr
-   Game, title and every menu live inside one box. It starts at a third of the screen, set to 4K, with the effects off. Options, Picture changes it.
+   Game, title and every menu live inside one box. It starts at two fifths of the screen, set to 4K, with the effects off. Options, Picture changes it.
    On a phone or tablet the box always fills the screen. The sizes are kept in --bx, --by, --bw and --bh, and the page measures everything from the box. */
 (function(){var o={};try{var s=JSON.parse(localStorage.getItem('ember-sky-1'));if(s&&typeof s==='object'&&s.opt&&typeof s.opt==='object')o=s.opt}catch(e){}
 var coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
 /* effects off also switches off the library's stand-out outlines (pop.js reads this as it loads) */
-if(!(o.d===2&&o.fx))window.PopLook={on:0};
-var F={third:1/3,half:1/2,two:2/3,full:1},R=document.documentElement;
-var B=window.Box={coarse:coarse,x:0,y:0,w:innerWidth,h:innerHeight,fills:true,mode:o.d===2&&F[o.win]?o.win:(coarse?'full':'third'),pick:null,
+if(!((o.d===2||o.d===3)&&o.fx))window.PopLook={on:0};
+var F={third:1/3,mid:2/5,half:1/2,two:2/3,full:1},R=document.documentElement;
+var B=window.Box={coarse:coarse,x:0,y:0,w:innerWidth,h:innerHeight,fills:true,mode:coarse?'full':o.d===3&&F[o.win]?o.win:o.d===2&&F[o.win]&&o.win!=='third'?o.win:'mid',pick:null,
  apply:function(){var W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),f=F[B.mode]||1,fs=document.fullscreenElement||document.webkitFullscreenElement;
   if(coarse||fs||f>=1){B.x=B.y=0;B.w=W;B.h=H}
   else{var w=Math.min(W,Math.max(640,Math.round((screen.width||W)*f))),h=Math.min(H,Math.max(360,Math.round((screen.height||H)*f)));B.w=w;B.h=h;B.x=Math.round((W-w)/2);B.y=Math.round((H-h)/2)}
@@ -41,7 +41,7 @@ function PH_LAYER(cx,N,a,b){var px=function(i,sx,sw){cx.clearRect(0,0,N,N);cx.dr
 <!--@library-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="author" content="Jack Orville Rose Jr">
-<meta name="version" content="1.2">
+<meta name="version" content="1.3">
 <meta name="claude:search" content="Ember Sky is a 3D arcade combat game played in the browser. Across three theatres and thirty phases you defend an outpost from a flak gun, fly a helicopter gunship, drive an armoured car and fly a jet against invading alien craft. Similar to late-1990s arcade shooters where you defend a base from alien fighters. Keyboard, mouse, gamepad and touch.">
 <title>Ember Sky</title>
 <!-- Produced by Jack Orville Rose Jr -->

@@ -91,7 +91,7 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 
 Added on December 29, 2026 (version 1.2). The full account, with what was tested, is in `games/ember-sky/REMASTER.md`.
 
-15. It starts in a window a third of the screen, drawn at that window's share of 4K (1280 by 720), with effects off. Before, it drew 3456 by 1944 to fill a canvas of 1193 by 671.
+15. It starts in a small window (a third of the screen in 1.2, two fifths from 1.3) drawn with 1280 by 720 dots, with effects off. Before, it drew 3456 by 1944 to fill a canvas of 1193 by 671. From 1.3, Quick window keeps every window that does not fill the browser to 1280 by 720, so a bigger window is no slower.
 16. The map data for Real places (3.5 MB) is fetched when that mode is opened, and quietly once the game is up, not before the first screen.
 17. The ground photos are a plain file, `photo.bin`, not text inside a script. A worker started at the top of the page fetches and unpacks them on another processor core while the ground is built.
 18. The menu comes up and answers before the first picture is drawn. Shaders are built side by side behind it.

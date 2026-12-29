@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><script src="../shared/gamekit.js" data-game="ember-sky"></script>
 <script>/* The play window, and an early start on the pictures. Produced by Jack Orville Rose Jr
-   Game, title and every menu live inside one box. It starts at a third of the screen, set to 4K, with the effects off. Options, Picture changes it.
+   Game, title and every menu live inside one box. It starts at two fifths of the screen, set to 4K, with the effects off. Options, Picture changes it.
    On a phone or tablet the box always fills the screen. The sizes are kept in --bx, --by, --bw and --bh, and the page measures everything from the box. */
 (function(){var o={};try{var s=JSON.parse(localStorage.getItem('ember-sky-1'));if(s&&typeof s==='object'&&s.opt&&typeof s.opt==='object')o=s.opt}catch(e){}
 var coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
 /* effects off also switches off the library's stand-out outlines (pop.js reads this as it loads) */
-if(!(o.d===2&&o.fx))window.PopLook={on:0};
-var F={third:1/3,half:1/2,two:2/3,full:1},R=document.documentElement;
-var B=window.Box={coarse:coarse,x:0,y:0,w:innerWidth,h:innerHeight,fills:true,mode:o.d===2&&F[o.win]?o.win:(coarse?'full':'third'),pick:null,
+if(!((o.d===2||o.d===3)&&o.fx))window.PopLook={on:0};
+var F={third:1/3,mid:2/5,half:1/2,two:2/3,full:1},R=document.documentElement;
+var B=window.Box={coarse:coarse,x:0,y:0,w:innerWidth,h:innerHeight,fills:true,mode:coarse?'full':o.d===3&&F[o.win]?o.win:o.d===2&&F[o.win]&&o.win!=='third'?o.win:'mid',pick:null,
  apply:function(){var W=Math.max(1,innerWidth),H=Math.max(1,innerHeight),f=F[B.mode]||1,fs=document.fullscreenElement||document.webkitFullscreenElement;
   if(coarse||fs||f>=1){B.x=B.y=0;B.w=W;B.h=H}
   else{var w=Math.min(W,Math.max(640,Math.round((screen.width||W)*f))),h=Math.min(H,Math.max(360,Math.round((screen.height||H)*f)));B.w=w;B.h=h;B.x=Math.round((W-w)/2);B.y=Math.round((H-h)/2)}
@@ -38,7 +38,7 @@ function PH_LAYER(cx,N,a,b){var px=function(i,sx,sw){cx.clearRect(0,0,N,N);cx.dr
     return step(0)}).catch(function(x){postMessage({err:String(x&&x.message||x)})})}};
  try{var src='var U='+JSON.stringify(new URL('photo.bin',location.href).href)+';var PH_LAYER='+PH_LAYER.toString()+';('+work.toString()+')()',url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(url);
   w.onerror=function(){w.dead=1};window.PhotoWorker=w;setTimeout(function(){URL.revokeObjectURL(url)},15000)}catch(e){}})();</script>
-<script src="../shared/stamp.js" data-updated="2026-12-29 11:05 ET" defer></script>
+<script src="../shared/stamp.js" data-updated="2026-12-29 13:16 ET" defer></script>
 <script src="../shared/rumble.js" data-map='{"cannon":"boom","bigboom":"boom","crumble":"heavy","ping":"","ouch":"hurt"}'></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
@@ -46,7 +46,7 @@ function PH_LAYER(cx,N,a,b){var px=function(i,sx,sw){cx.clearRect(0,0,N,N);cx.dr
 <!-- /speed -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="author" content="Jack Orville Rose Jr">
-<meta name="version" content="1.2">
+<meta name="version" content="1.3">
 <meta name="claude:search" content="Ember Sky is a 3D arcade combat game played in the browser. Across three theatres and thirty phases you defend an outpost from a flak gun, fly a helicopter gunship, drive an armoured car and fly a jet against invading alien craft. Similar to late-1990s arcade shooters where you defend a base from alien fighters. Keyboard, mouse, gamepad and touch.">
 <title>Ember Sky</title>
 <!-- Produced by Jack Orville Rose Jr -->
@@ -190,23 +190,27 @@ const SAVE_KEY='ember-sky-1';
 // inside the Game library page (opened with ?library) the game offers its own way back
 const LIB=/[?&]library\b/.test(location.search)&&parent!==window,libSay=m=>{try{parent.postMessage(m,location.origin)}catch(e){}},libItem=()=>LIB?[{t:'Back to library',f:()=>{save();libSay({type:'library:exit'})}}]:[];
 if(LIB)libSay({type:'library:back',show:false});
-// A new player starts in a window a third of the screen, set to 4K, with the effects off: the sharpest picture for the least work.
-// A phone or tablet starts filling the screen at Auto. opt.d says these starting settings have been given once; after that the player's own choices stay.
-const COARSE=!!(window.Box&&Box.coarse),OPT0=()=>({mus:6,sfx:8,sens:5,invert:false,diff:1,detail:COARSE?0:4,shake:true,fx:0,win:COARSE?'full':'third',dyn:true,d:2});
+// A new player starts in a window two fifths of the screen, set to 4K, with the effects off, and "Quick window" on: a window that does not fill
+// the browser is drawn with 1280 by 720 dots at most, so a bigger window costs no more than a small one.
+// A phone or tablet starts filling the screen at Auto. opt.d says which starting settings have been given (2: version 1.2, 3: version 1.3);
+// each is given once, and after that the player's own choices stay.
+const COARSE=!!(window.Box&&Box.coarse),OPT0=()=>({mus:6,sfx:8,sens:5,invert:false,diff:1,detail:COARSE?0:4,shake:true,fx:0,win:COARSE?'full':'mid',dyn:true,quick:true,d:3});
 let SV={v:1,at:{},best:{},opt:OPT0()},SV_NOTE='',SAVE_OK=true;
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),whole=(v,a,b,d)=>Number.isFinite(+v)&&v!==null&&v!==''&&typeof v!=='boolean'?clamp(round(+v),a,b):d;
 // Whatever was read from storage is put right here, so one wrong value can never stop the game from starting.
 function tidy(){const o=isObj(SV.opt)?SV.opt:(SV.opt={}),d=OPT0();
- if(o.d!==2){o.d=2;o.detail=d.detail;o.fx=0;o.win=d.win;if(typeof o.dyn!=='boolean')o.dyn=true}
+ if(o.d!==2&&o.d!==3){o.d=2;o.detail=d.detail;o.fx=0;o.win=COARSE?'full':'third';if(typeof o.dyn!=='boolean')o.dyn=true}
+ // 1.3: the starting window grows from a third to two fifths. Only a window still on the old start is moved; one the player picked is left.
+ if(o.d!==3){o.d=3;if(o.win==='third')o.win=d.win;o.quick=true}
  for(const[k,a,b]of[['mus',0,10],['sfx',0,10],['sens',1,10],['diff',0,2],['detail',0,5],['fx',0,1]])o[k]=whole(o[k],a,b,d[k]);
- for(const k of['invert','shake','dyn'])o[k]=typeof o[k]==='boolean'?o[k]:d[k];if(!['third','half','two','full'].includes(o.win))o.win=d.win;
+ for(const k of['invert','shake','dyn','quick'])o[k]=typeof o[k]==='boolean'?o[k]:d[k];if(!['third','mid','half','two','full'].includes(o.win))o.win=d.win;
  for(const k of['at','best'])if(!isObj(SV[k]))SV[k]={};for(const k in SV.at)SV.at[k]=whole(SV.at[k],0,12,0);for(const k in SV.best)SV.best[k]=whole(SV.best[k],0,1e9,0);
  for(const k of['wv','uap','seen'])if(SV[k]!==undefined&&!isObj(SV[k]))delete SV[k];if(SV.wv)for(const k in SV.wv){const q=SV.wv[k];if(!Array.isArray(q)||!(whole(k,0,139,-1)>=0))delete SV.wv[k];else SV.wv[k]=[whole(q[0],0,3,0),whole(q[1],0,1e9,0)]}
  if(SV.al!==undefined)SV.al=Array.isArray(SV.al)?[whole(SV.al[0],0,12,0)]:undefined;if(SV.al===undefined)delete SV.al;if(SV.wl!==undefined)SV.wl=whole(SV.wl,0,139,0);
  const r=SV.run;SV.run=isObj(r)&&whole(r.ti,0,2,-1)>=0?{ti:whole(r.ti,0,2,0),pi:whole(r.pi,0,9,0),score:whole(r.score,0,1e9,0)}:null;SV.v=1}
 function load(){let raw=null,r=null;try{raw=localStorage.getItem(SAVE_KEY)}catch(e){SAVE_OK=false}
  if(raw){try{r=JSON.parse(raw)}catch(e){r=undefined}
-  if(isObj(r)&&r.v===1){SV={...SV,...r,opt:{...SV.opt,...(isObj(r.opt)?r.opt:{})}};if(!isObj(r.opt)||r.opt.d!==2)SV.opt.d=0}
+  if(isObj(r)&&r.v===1){SV={...SV,...r,opt:{...SV.opt,...(isObj(r.opt)?r.opt:{})}};{const rd=isObj(r.opt)?r.opt.d:0;SV.opt.d=rd===2||rd===3?rd:0;if(rd!==3&&isObj(r.opt)&&typeof r.opt.quick!=='boolean')delete SV.opt.quick}}
   // a save that cannot be read is set aside, not thrown away, and the title screen says so
   else{try{localStorage.setItem(SAVE_KEY+'.bad',raw)}catch(e){}SV_NOTE='The saved game on this computer could not be read, so it has been set aside and a new one started.'}}
  try{tidy()}catch(e){SV={v:1,at:{},best:{},opt:OPT0(),run:null}}if(window.Box&&Box.mode!==SV.opt.win)Box.set(SV.opt.win)}
@@ -315,6 +319,10 @@ const Gfx={q:1,lv:0,w:0,h:0,W:0,H:0,
   // A named size (720p to 5K) is the sharpness of a whole screen of that size. A window that covers part of the screen gets its share of the dots,
   // so 4K in a window a third of the screen is 1280 by 720: as sharp as 4K, for a ninth of the work. "Hold the frame rate" may draw fewer when it runs slowly.
   if(o)d=[0,720,1080,1440,2160,2880][o]/max(1,b.height,screen.height||0)*(OPT().dyn?this.q:1);
+  // Quick window: a window that does not fill the browser is drawn with 1280 by 720 dots at most, whatever its size.
+  // That is what the first, one-third window drew at 4K, so a bigger window is no slower. Full, and full screen, are not held back.
+  // The limit is applied before "Hold the frame rate" takes its share, so a slow computer also draws the same in a big window as in a small one.
+  if(OPT().quick&&window.Box&&!Box.fills)d=min(d,Math.sqrt(921600/ar)*(o&&!OPT().dyn?1:this.q));
   // never more than the graphics card can hold, which used to be possible at 5K
   d=min(d,(this.max||4096)/max(1,b.width,b.height),Math.sqrt((this.big?16.6e6:4.6e6)/ar));const W=max(2,round(b.width*nat)),H=max(2,round(b.height*nat)),w=max(2,round(b.width*d)),h=max(2,round(b.height*d));if(w===this.w&&h===this.h&&W===this.W&&H===this.H)return;this.w=w;this.h=h;this.W=W;this.H=H;this.r.setPixelRatio(1);this.r.setSize(W,H,false);this.comp.setPixelRatio(1);this.comp.setSize(w,h);for(const q of[this.grade,this.ao,this.aob,this.up])q.uniforms.uPx.value.set(1/w,1/h);this.up.uniforms.uOut.value.set(W,H);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();if(this.onsize)this.onsize()},
  // slower machines: the costly extras go first (soft contact shade, thick clouds), then some pixels, then bloom, then shadows
@@ -2174,7 +2182,7 @@ const CTL={turret:{key:[['Aim','Arrow keys, W A S D or mouse'],['Fire','Space or
  jet:{key:[['Steer','Arrow keys or mouse'],['Throttle','W, S'],['Guns','Space or left button'],['Missiles','Shift or right button']],pad:[['Steer','Right stick'],['Throttle','Left stick'],['Guns','RT or A'],['Missiles','LT or B']],touch:[['Steer','AIM pad'],['Throttle','MOVE pad'],['Guns','FIRE'],['Missiles','ALT']]}};
 const ctlTable=(mode,all,V)=>{const t=el('table'),d=DEV(),rows=all?['key','pad','touch'].flatMap(k=>[[{key:'Keyboard and mouse',pad:'Controller',touch:'Touch'}[k]],...CTL[mode][k]]):CTL[mode][d].map(r=>V&&V.base?[{Fire:V.w1,Rockets:'Second weapon',Missiles:'Second weapon','Heavy shell':'Second weapon'}[r[0]]||r[0],r[1]]:r);t.innerHTML=rows.map(r=>r[1]?`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`:`<tr class="hd"><td colspan="2">${r[0]}</td></tr>`).join('');return t};
 const fmtT=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0');
-const WIN={third:'One third',half:'Half',two:'Two thirds',full:'Full'},DET=['Auto','720p','1080p','1440p','4K','5K'];
+const WIN={third:'One third',mid:'Two fifths',half:'Half',two:'Two thirds',full:'Full'},DET=['Auto','720p','1080p','1440p','4K','5K'];
 const UI={
  title(){if(G.gd){Gfx.scene.remove(G.gd.g);G.gd=null}G.mode='title';G.alien=false;document.body.classList.remove('heli');$('touch').classList.remove('on');const run=SV.run&&SV.run.ti<3?SV.run:null,T=run&&THEATRES[run.ti];const m=menu({cls:'home',h:'Hold the line',sub:'One hundred and eighty-two missions.',items:[...(run?[{t:'Continue',sub:`${T.name}, phase ${run.pi+1}: ${T.phases[run.pi].name}`,go:1,f:()=>{G.score=run.score||0;fadeTo(()=>startPhase(run.ti,run.pi))}}]:[]),{t:run?'Choose a theatre':'Start the campaign',go:!run,f:()=>run?UI.theatres():(G.score=0,fadeTo(()=>startPhase(0,0)))},...(run?[]:[{t:'Choose a theatre',f:()=>UI.theatres()}]),{t:'Real places',sub:(k=>k?`${k} of 140 missions done`:'140 missions in West Virginia, Hawaiʻi and Greenland')(Object.keys(SV.wv||{}).length),f:()=>UI.wv()},{t:'Play as the aliens',sub:SV.al?`${SV.al[0]} of 12 missions done`:'12 missions from the other side',f:()=>UI.aliens()},{t:'Hostile craft',gap:1,sub:'What is up there, and how to beat it',f:()=>UI.guide()},{t:'Sightings',sub:(k=>k?`${k} of 15 seen, far off`:'Things in the distance nobody can explain')(Object.keys(SV.uap||{}).length),f:()=>UI.sights()},{t:'Options',f:()=>UI.options(()=>UI.title())},{t:'How to play',f:()=>UI.how(()=>UI.title())},...libItem()],note:(SV_NOTE?SV_NOTE+'<br>':'')+(SAVE_OK?'':'This browser is not letting the game save, so progress will be lost when the page is closed.<br>')+'Produced by Jack Orville Rose Jr'});
   const t=el('div','','<span>'+THEATRES[G.TI].name+'</span>Ember<i></i>Sky');t.id='title';UIr().append(t)},
@@ -2207,15 +2215,16 @@ const UI={
    {t:'Screen shake',...sw('shake')},{t:'Picture',gap:1,sub:`${WIN[o.win]}, ${DET[o.detail]}, effects ${o.fx?'on':'off'}`,f:()=>UI.picture(back)},{t:'Done',gap:1,f:back}],note:'Difficulty changes how hard hostile fire hits.'})},
  // the play window, how sharp it is drawn, and the effects
  picture(back){const o=OPT(),up=()=>UI.options(back),sw=(k,f)=>({sw:()=>!!o[k],ch:()=>{o[k]=!o[k];save();f&&f()}}),again=()=>{Gfx.w=0;Gfx.set(o.detail&&!o.dyn?0:Gfx.lv);tell()},
-   tell=()=>{const q=document.querySelector('.note b');if(q)q.textContent=Gfx.w+' by '+Gfx.h},full=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),K=['third','half','two','full'];
+   tell=()=>{const q=document.querySelector('.note b');if(q)q.textContent=Gfx.w+' by '+Gfx.h},full=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),K=['third','mid','half','two','full'];
   menu({h:'Picture',back:up,items:[
-   {t:'Play window',sub:COARSE?'Always fills the screen on a phone or tablet':'How much of the screen it takes',off:COARSE,v:()=>WIN[o.win],ch:d=>{o.win=K[(K.indexOf(o.win)+d+4)%4];save();Box.set(o.win);tell()}},
+   {t:'Play window',sub:COARSE?'Always fills the screen on a phone or tablet':'How much of the screen it takes',off:COARSE,v:()=>WIN[o.win],ch:d=>{o.win=K[(K.indexOf(o.win)+d+5)%5];save();Box.set(o.win);tell()}},
+   {t:'Quick window',sub:'A window draws 1280 by 720 dots at most',off:COARSE,...sw('quick',again)},
    {t:'Full screen',sw:full,ch:()=>{try{if(full())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const e=document.documentElement,p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}}catch(e){}setTimeout(()=>{if(MN&&MN.o.h==='Picture'){MN.draw();tell()}},350)}},
    {t:'Picture detail',gap:1,sub:'As sharp as a whole screen that size',v:()=>DET[o.detail],ch:d=>{o.detail=(o.detail+d+6)%6;save();again()}},
    {t:'Hold the frame rate',sub:'Draws fewer dots when it runs slowly',...sw('dyn',again)},
    {t:'Effects',sub:'Glow, sun rays, soft shade, thick cloud',...sw('fx',()=>{again();try{if(window.Pop&&Pop.look.on)Pop.on=!!o.fx}catch(e){}})},
    {t:'Done',gap:1,f:up}],
-   note:'Now drawing <b>'+Gfx.w+' by '+Gfx.h+'</b>. A window that takes part of the screen is drawn with its share of the dots, so a small window at 4K is as sharp as a full one and much quicker. Auto picks the size itself. The bright outline round aircraft and vehicles follows Effects from the next start.'})},
+   note:'Now drawing <b>'+Gfx.w+' by '+Gfx.h+'</b>. With Quick window on, a window never draws more than 1280 by 720, so a bigger one is no slower. Auto picks the size itself. The outline round aircraft follows Effects from the next start.'})},
  how(back,mode){const w=el('div');for(const m of mode?[mode]:['turret','heli','tank','jet']){const h=el('p','',`<b style="color:var(--amber)">${VEH[m].name}</b>`);h.style.margin='10px var(--gut) 2px';w.append(h,ctlTable(VEH[m].base||m,0,VEH[m]))}
   menu({h:'How to play',sub:mode?'':'Controls for the '+({key:'keyboard and mouse',pad:'controller',touch:'touch screen'})[DEV()],top:w,back,items:[{t:'Done',f:back}],note:'A red bracket means the guns will lead that target for you. Your armour repairs itself after a few quiet seconds. Esc or P pauses.'})}};
 let FD=null;function fadeTo(f){if(FD)return;const d=$('fade');d.style.opacity=1;FD=setTimeout(()=>{FD=null;try{f()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity=0}))}},window.__hold?0:420)}
