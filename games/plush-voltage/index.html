@@ -1537,7 +1537,7 @@ function pollPad() {
   if (G.state === 'play' && hit(9)) pause();
   else if (G.state === 'paused' && hit(9)) setState('play');
   else if (G.state !== 'play' && G.state !== 'transition') {
-    if (hit(0) && document.activeElement) document.activeElement.click();
+    if (hit(0)) { if (document.activeElement && document.activeElement !== document.body) document.activeElement.click(); else moveFocus(0, 1); }
     if (hit(1)) setState(G.state === 'paused' ? 'play' : 'title');
   }
   pad.prev = pressed;
