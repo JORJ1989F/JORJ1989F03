@@ -8,7 +8,7 @@
 
   const wrap = document.createElement('div');
   wrap.className = 'cat-intro';
-  wrap.innerHTML = '<video playsinline preload="auto" src="video/cats-playing-cards.mp4"></video>';
+  wrap.innerHTML = '<video playsinline preload="auto" src="video/cats-playing-cards.mp4"></video><button type="button" style="position:absolute;right:24px;bottom:44px;min-width:170px;min-height:56px;border:0;border-radius:10px;background:#fff;color:#1b1022;font:700 20px/1 system-ui,sans-serif;cursor:pointer">Skip</button>';
   document.body.appendChild(wrap);
   const video = wrap.querySelector('video');
 
@@ -21,6 +21,7 @@
     setTimeout(() => wrap.remove(), 400);
   };
   wrap.addEventListener('click', close);
+  addEventListener('keydown', e => { if (!closed && /^(Escape|Enter| )$/.test(e.key)) { e.preventDefault(); close(); } });
   video.addEventListener('ended', close);
   video.addEventListener('error', close);
 
